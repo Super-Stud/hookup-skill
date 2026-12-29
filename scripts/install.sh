@@ -17,11 +17,22 @@ Usage: ./scripts/install.sh [options]
 Install or uninstall all 11 hookup-skill skills.
 
 Options:
-  --target <claude|codex|agents|all>  Destination tool directory (default: all)
-  --copy                              Copy skill folders instead of symlinking
-  --uninstall                         Remove installed hookup* skills from target(s)
-  --dry-run                           Print planned actions without changing files
-  -h, --help                          Show this help message
+  --target <name>  Destination tool directory (default: all)
+                   Supported targets:
+                     claude     ~/.claude/skills
+                     codex      ~/.codex/skills
+                     gemini     ~/.gemini/skills
+                     opencode   ~/.config/opencode/skills
+                     cursor     ~/.cursor/skills
+                     workbuddy  ~/.workbuddy/skills
+                     codebuddy  ~/.codebuddy/skills
+                     openclaw   ~/.openclaw/skills
+                     agents     ~/.agents/skills (shared AgentSkills path)
+                     all        claude + codex + gemini + agents
+  --copy           Copy skill folders instead of symlinking
+  --uninstall      Remove installed hookup* skills from target(s)
+  --dry-run        Print planned actions without changing files
+  -h, --help       Show this help message
 EOF
 }
 
@@ -29,7 +40,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --target)
       if [[ $# -lt 2 ]]; then
-        echo "Error: --target requires a value (claude|codex|agents|all)" >&2
+        echo "Error: --target requires a value" >&2
         exit 1
       fi
       TARGET="$2"
@@ -66,14 +77,32 @@ case "$TARGET" in
   codex)
     DEST_DIRS=("${HOME}/.codex/skills")
     ;;
+  gemini)
+    DEST_DIRS=("${HOME}/.gemini/skills")
+    ;;
+  opencode)
+    DEST_DIRS=("${HOME}/.config/opencode/skills")
+    ;;
+  cursor)
+    DEST_DIRS=("${HOME}/.cursor/skills")
+    ;;
+  workbuddy)
+    DEST_DIRS=("${HOME}/.workbuddy/skills")
+    ;;
+  codebuddy)
+    DEST_DIRS=("${HOME}/.codebuddy/skills")
+    ;;
+  openclaw)
+    DEST_DIRS=("${HOME}/.openclaw/skills")
+    ;;
   agents)
     DEST_DIRS=("${HOME}/.agents/skills")
     ;;
   all)
-    DEST_DIRS=("${HOME}/.claude/skills" "${HOME}/.codex/skills" "${HOME}/.agents/skills")
+    DEST_DIRS=("${HOME}/.claude/skills" "${HOME}/.codex/skills" "${HOME}/.gemini/skills" "${HOME}/.agents/skills")
     ;;
   *)
-    echo "Error: invalid target '${TARGET}'. Use claude, codex, agents, or all." >&2
+    echo "Error: invalid target '${TARGET}'. Run with --help to see supported targets." >&2
     exit 1
     ;;
 esac

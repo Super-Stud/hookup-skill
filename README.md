@@ -12,8 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Skills-1%20Router%20%2B%2010%20Sub--Skills-111827?style=flat-square" alt="1+10 Skills"/>
-  <img src="https://img.shields.io/badge/Claude_Code-Compatible-blueviolet?style=flat-square" alt="Claude Code"/>
-  <img src="https://img.shields.io/badge/Codex-Compatible-10a37f?style=flat-square" alt="Codex"/>
+  <img src="https://img.shields.io/badge/Works_With-Claude_%7C_Codex_%7C_Gemini_%7C_OpenCode_%7C_WorkBuddy_%7C_Grok-blueviolet?style=flat-square" alt="Compatible Clients"/>
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"/>
 </p>
 
@@ -79,10 +78,29 @@ Install to one tool only, preview first, or remove:
 ```bash
 ./scripts/install.sh --target claude     # ~/.claude/skills/
 ./scripts/install.sh --target codex      # ~/.codex/skills/
-./scripts/install.sh --target agents     # ~/.agents/skills/
+./scripts/install.sh --target gemini     # ~/.gemini/skills/
+./scripts/install.sh --target opencode   # ~/.config/opencode/skills/
+./scripts/install.sh --target cursor     # ~/.cursor/skills/
+./scripts/install.sh --target workbuddy  # ~/.workbuddy/skills/ (or --target codebuddy)
+./scripts/install.sh --target openclaw   # ~/.openclaw/skills/
+./scripts/install.sh --target agents     # ~/.agents/skills/ (shared AgentSkills path)
 ./scripts/install.sh --dry-run --target all
 ./scripts/install.sh --uninstall --target all
 ```
+
+No CLI? **Grok Bot** supports `SKILL.md` natively, and in web chats (**Grok, Gemini, ChatGPT, DeepSeek, GLM, Kimi**), you can upload the `SKILL.md` you need plus its relevant `references/` file straight into your chat or project knowledge.
+
+### Which Model Works Best?
+
+Since `hookup-skill` uses the standard `SKILL.md` format, you can run it on any model via OpenCode, OpenClaw, Grok Bot, or web chats:
+
+| Model | Best For | Note |
+| --- | --- | --- |
+| **Grok** | Flirting, banter, direct moves | Least preachy and loosest tone — rarely lectures you when things get flirty |
+| **DeepSeek** | Chinese texting & humor | Natural Chinese internet slang, zero translation stiffness, very cheap |
+| **GLM** | Budget Chinese daily texting | Smooth Chinese phrasing and low API cost via OpenCode / Claude Code |
+| **Gemini** | Photo audits & long screenshots | Strong multi-image reading and long context for `hookup-profile` and `hookup-keep` |
+| **Claude / Codex (GPT)** | Strict routing & multi-target CRM | Most disciplined on 4-coordinate rules and red/yellow/green brakes, though slightly more cautious on blunt hookup phrasing |
 
 ### Option 2: the `skills` CLI
 
@@ -283,12 +301,31 @@ cd hookup-skill
 只装到单个工具目录，或先空跑预览会安装到哪里：
 
 ```bash
-./scripts/install.sh --target claude     # 安装到 ~/.claude/skills/
-./scripts/install.sh --target codex      # 安装到 ~/.codex/skills/
-./scripts/install.sh --target agents     # 安装到 ~/.agents/skills/
+./scripts/install.sh --target claude     # ~/.claude/skills/
+./scripts/install.sh --target codex      # ~/.codex/skills/
+./scripts/install.sh --target gemini     # ~/.gemini/skills/
+./scripts/install.sh --target opencode   # ~/.config/opencode/skills/
+./scripts/install.sh --target cursor     # ~/.cursor/skills/
+./scripts/install.sh --target workbuddy  # ~/.workbuddy/skills/（CLI 可用 --target codebuddy）
+./scripts/install.sh --target openclaw   # ~/.openclaw/skills/
+./scripts/install.sh --target agents     # ~/.agents/skills/（通用 AgentSkills 目录）
 ./scripts/install.sh --dry-run --target all
 ./scripts/install.sh --uninstall --target all
 ```
+
+不用命令行也能用：**Grok Bot** 原生支持 `SKILL.md`；在网页版 **Grok、Gemini、ChatGPT、DeepSeek、GLM（智谱）、Kimi、豆包** 中，直接把对应子 skill 的 `SKILL.md` 和参考文档传进对话或项目知识库就行。
+
+### 底层模型怎么选
+
+这套标准 `SKILL.md` 在 OpenCode、OpenClaw、Grok Bot 或网页端都能自由切换模型：
+
+| 模型 | 最擅长的场景 | 实战评价 |
+| --- | --- | --- |
+| **Grok** | 暧昧推拉、直球推进、接梗 | 尺度最松、最不爱说教，不容易动不动给你上思想品德课 |
+| **DeepSeek** | 中文聊天、小红书/微信网感 | 中文口语和玩梗非常自然、几乎零翻译腔，价格便宜 |
+| **GLM（智谱）** | 预算敏感的日常中文短句与整理 | 国内通过 OpenCode / Claude Code 接 API 方便又省钱 |
+| **Gemini** | 批量看图选照片、长聊天截图复盘 | 多图理解和长上下文很稳，跑 `hookup-profile` 和 `hookup-keep` 最划算 |
+| **Claude / Codex（GPT）** | 严格按四坐标读文档、管多目标档案 | 规则执行最稳、控红黄绿灯准，但在极直白的约炮措辞上偶尔偏保守 |
 
 ### 方式二：使用 `skills` CLI
 
