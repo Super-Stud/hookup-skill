@@ -11,7 +11,7 @@ Practical adult dating, screening, texting, offline meeting, and multi-target pa
 一键安装全部 11 个 skill：
 
 ```bash
-git clone https://github.com/your-org/hookup-skill.git
+git clone https://github.com/huangkezhen7-cloud/hookup-skill.git
 cd hookup-skill
 ./scripts/install.sh --target all
 ```
@@ -29,7 +29,7 @@ cd hookup-skill
 如果使用 `skills` CLI：
 
 ```bash
-npx skills add your-org/hookup-skill
+npx skills add huangkezhen7-cloud/hookup-skill
 ```
 
 ## 套件总表（1 + 10）
