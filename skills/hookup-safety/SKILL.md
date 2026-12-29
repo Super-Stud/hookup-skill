@@ -4,7 +4,7 @@ description: Screen suspicious accounts for commercial, livestream, bot, or pig-
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 防骗与筛号

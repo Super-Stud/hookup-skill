@@ -4,7 +4,7 @@ description: Master router for the hookup-skill 1+10 suite. Use when the user as
 license: MIT
 metadata:
   role: router
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # hookup 总调度台

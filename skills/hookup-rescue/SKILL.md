@@ -4,7 +4,7 @@ description: Emergency stop and recovery for ghosting, dry replies ("哈哈/嗯�
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 急救与止损

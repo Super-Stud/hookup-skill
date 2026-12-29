@@ -4,7 +4,7 @@ description: Rank multiple candidate profiles from screenshots or optional read-
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 选人初筛

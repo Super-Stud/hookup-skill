@@ -14,7 +14,7 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/install.sh [options]
 
-Install or uninstall all 11 hookup-skill-v3 skills.
+Install or uninstall all 11 hookup-skill skills.
 
 Options:
   --target <claude|codex|agents|all>  Destination tool directory (default: all)

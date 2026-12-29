@@ -4,7 +4,7 @@ description: Full offline meetup playbook from venue selection and first 30 minu
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 线下见面与次日收尾

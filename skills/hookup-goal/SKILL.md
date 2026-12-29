@@ -4,7 +4,7 @@ description: Diagnose and align relationship intent across hookup, FWB, situatio
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 目的校准

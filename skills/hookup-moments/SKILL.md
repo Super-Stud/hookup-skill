@@ -4,7 +4,7 @@ description: Guide commenting on WeChat Moments or social posts and publishing l
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 朋友圈与动态互动

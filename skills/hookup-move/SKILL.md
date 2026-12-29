@@ -4,7 +4,7 @@ description: Transition conversations naturally from Xiaohongshu, Douyin, Soul, 
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 转私域（转微信）

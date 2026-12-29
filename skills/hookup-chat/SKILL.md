@@ -4,7 +4,7 @@ description: Core online texting engine with 4-coordinate routing (channel, goal
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 线上聊天核心

@@ -4,7 +4,7 @@ description: Audit and upgrade dating and social profiles for inbound messages. 
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 展示面体检与被动吸引

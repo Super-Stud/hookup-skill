@@ -4,7 +4,7 @@ description: Multi-target WeChat CRM, per-person Markdown dossiers, A/B/C/D live
 license: MIT
 metadata:
   role: leaf
-  suite: hookup-skill-v3
+  suite: hookup-skill
 ---
 
 # 持续维护与复约（多目标进度表与单人档案）
