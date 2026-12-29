@@ -197,7 +197,7 @@ hookup-skill/
     │   └── references/
     │       ├── channels/   xiaohongshu, douyin, dating-apps, wechat, tinder-hinge-bumble
     │       ├── goals/      hookup, fwb, situationship, dating
-    │       ├── states/     state-machine
+    │       ├── states/     state-machine, dirty-talk
     │       ├── personas/   communication-styles
     │       └── core/       examples-and-boundaries, culture-calibration
     ├── hookup-moments/SKILL.md
@@ -422,7 +422,7 @@ hookup-skill/
     │   └── references/
     │       ├── channels/   xiaohongshu, douyin, dating-apps, wechat, tinder-hinge-bumble
     │       ├── goals/      hookup, fwb, situationship, dating
-    │       ├── states/     state-machine
+    │       ├── states/     state-machine, dirty-talk
     │       ├── personas/   communication-styles
     │       └── core/       examples-and-boundaries, culture-calibration
     ├── hookup-moments/SKILL.md

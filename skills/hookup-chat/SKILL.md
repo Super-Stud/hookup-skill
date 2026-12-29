@@ -27,6 +27,7 @@ metadata:
 - 渠道：`references/channels/xiaohongshu.md`、`douyin.md`、`dating-apps.md`（中文区交友软件，含 Soul、探探、陌陌、中文区 Tinder / Bumble）、`wechat.md`、`tinder-hinge-bumble.md`（英文 Tinder / Hinge / Bumble）
 - 目的：`references/goals/hookup.md`、`fwb.md`、`situationship.md`、`dating.md`
 - 状态：`references/states/state-machine.md`
+- 聊骚（可选）：`references/states/dirty-talk.md`。只在私聊已经到调情，并且对方接住了玩笑、自己加码或先开了带颜色的玩笑时读，同样算进最多 3 份的预算。刚认识、公开评论、对方没接住或拒绝时不读。
 - 风格：`references/personas/communication-styles.md`
 - 短句锚点与硬底线：`references/core/examples-and-boundaries.md`
 - 跨文化校准（可选）：`references/core/culture-calibration.md`。只在用户提到国家或城市、或截图明显是跨文化场景时读，同样算进最多 3 份的预算。对方当下的实时信号永远压过里面的地区默认值。
@@ -62,6 +63,6 @@ metadata:
 
 ## 接手、交出、不交出
 
-- 接手：单人线上对话破冰、日常接话、升温拉扯、轻度调情与试探邀约。
+- 接手：单人线上对话破冰、日常接话、升温拉扯、轻度调情、双方接住之后的聊骚与试探邀约。
 - 交出：四步精简答复和可直接发送的短句。如果发现明显诈骗特征、陷入持续冷淡上头、需要规划线下转场或同步管多人进度，说明还需要防骗、急救、线下或持续维护能力，可交回 `/hookup` 继续。
 - 不交出：给红灯账号硬写开场白、群发模板、突破明确拒绝的死缠烂打话术。
