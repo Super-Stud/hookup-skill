@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <strong>Stop letting AI write cringe paragraphs. A practical 1+10 Agent Skills suite for Tinder, Hinge, Bumble, Xiaohongshu, Douyin & WeChat.</strong>
+  <strong>AI that actually helps you get laid instead of writing simp essays. 1+10 Agent Skills for Tinder, Hinge, Bumble, Xiaohongshu & WeChat.</strong>
 </p>
 
 <p align="center">
-  <sub>别让 AI 替你写油腻小作文。一套懂平台、懂红黄绿灯、能直接复制发出的中文与海外约会 Agent Skills 套件。</sub>
+  <sub>教 AI 帮你把人约出来，而不是替你写舔狗小作文。覆盖国内外主流平台的 1+10 约炮与撩妹 Agent Skills。</sub>
 </p>
 
 <p align="center">
