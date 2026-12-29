@@ -48,6 +48,10 @@ metadata:
 - 对方说先在 App 里聊，回 `all good, here's fine`，继续聊，不追问。
 - 对方一匹配就主动要求跳到 WhatsApp、Telegram 或 Snapchat，先按 `hookup-safety` 的海外红灯核对。
 
+## 说话习惯
+
+- 本机有 `~/.hookup-skill/voice-profile.md` 时，给出转微信或换号码的短句前，先对齐用户的标点、句子长短和绝对不会说的词。
+
 ## 输出格式
 
 1. 判定：现在能转 / 先再聊几轮 / 红灯别转。

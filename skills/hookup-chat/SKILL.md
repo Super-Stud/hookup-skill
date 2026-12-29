@@ -29,6 +29,7 @@ metadata:
 - 状态：`references/states/state-machine.md`
 - 风格：`references/personas/communication-styles.md`
 - 短句锚点与硬底线：`references/core/examples-and-boundaries.md`
+- 跨文化校准（可选）：`references/core/culture-calibration.md`。只在用户提到国家或城市、或截图明显是跨文化场景时读，同样算进最多 3 份的预算。对方当下的实时信号永远压过里面的地区默认值。
 
 ## 语言自动对齐
 
@@ -56,6 +57,8 @@ metadata:
 ## 个人轻档案约束
 
 如果本机存在 `~/.hookup-skill/self-profile.md`（城市、预算、说话习惯、是否独居、作息），生成邀约和语气时按它收口；没有时按普通预算和克制口语处理。
+
+- 本机有 `~/.hookup-skill/voice-profile.md` 时，输出可复制短句前先对齐用户的标点、句子长短和绝对不会说的词。
 
 ## 接手、交出、不交出
 

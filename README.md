@@ -122,17 +122,17 @@ npx skills add huangkezhen7-cloud/hookup-skill
 
 | 入口 | 负责范围 |
 | --- | --- |
-| `hookup` | 总调度台。先看输入是什么，决定单用、串行还是并行调用子 skill，管规则冲突优先级和读取预算 |
-| `hookup-profile` | 展示面体检与被动吸引。6–9 张照片批量打分排序与裁切建议、线上抓人且线下不穿帮的修图线、简介钩子 |
+| `hookup` | 总调度台。先看输入是什么，决定单用、串行还是并行调用子 skill，管规则冲突优先级和读取预算；本机有说话习惯档案 `~/.hookup-skill/voice-profile.md` 时，写短句的子 skill 都按它来 |
+| `hookup-profile` | 展示面体检与被动吸引。6–9 张照片批量排序与裁切建议、线上抓人且线下不穿帮的修图线、简介钩子；改简介前最多反问 3 个问题挖真实素材，完整体检给改前 / 改后 1–10 分和今天最优先改的 3 件事 |
 | `hookup-screen` | 选人初筛。多张主页截图按真人把握、窗口和风格排序；可选本机只读浏览器初筛，发消息由人拍板 |
 | `hookup-safety` | 防骗与筛号。识别变现号、主播号、简介留微信号、机器人和杀猪盘，补齐线下见面安全清单与红线 |
 | `hookup-move` | 转私域。从抖音、小红书、Soul、Tinder 评论或私信自然转到微信，标明哪些情况不该要微信 |
-| `hookup-chat` | 线上聊天核心。四坐标路由，含顺杆接梗、观察式冷读、轻推拉、微承诺阶梯、5–8 秒短语音时机与 27+ 组中式正反话术 |
+| `hookup-chat` | 线上聊天核心。四坐标路由，含顺杆接梗、观察式冷读、轻推拉、微承诺阶梯、5–8 秒短语音时机与 27+ 组中式正反话术；用户提到国家或城市时，按需读四个语境圈的轻量校准 |
 | `hookup-moments` | 朋友圈与动态。怎么评对方动态不显殷勤、自己发什么能引对方来找你、控制互动频率 |
 | `hookup-goal` | 目的校准。区分 hookup、FWB、situationship、dating 的节奏，提早发现双方预期不一致 |
 | `hookup-rescue` | 急救与止损。处理已读不回、只回哈哈或嗯嗯、上头想连发、连续两次软拒绝后的强制红灯停手 |
 | `hookup-offline` | 线下见面与次日收尾。选址、头 30 分钟破冰、观察舒适度、给台阶自然转场、次日第一句与体面结束 |
-| `hookup-keep` | 持续维护与复约。多目标 A/B/C/D 进度表、每人一份个人 `.md` 档案、复约间隔与淘汰判断；可选接 `weflow-cli` 只读拉微信聊天 |
+| `hookup-keep` | 持续维护与复约。多目标 A/B/C/D 进度表、每人一份个人 `.md` 档案、复约间隔与淘汰判断；可选接 `weflow-cli` 只读拉微信聊天；问「我最近哪招最管用」时做跨对象复盘 |
 
 ---
 
@@ -154,7 +154,7 @@ npx skills add huangkezhen7-cloud/hookup-skill
 
 - 如果你在 Mac 上安装了开源只读工具 [weflow-cli](https://github.com/zhuobichen/weflow-cli)，`hookup-keep` 会按你指定的联系人白名单调用 `weflow-cli sessions`、`weflow-cli messages` 或 `weflow-cli export-batch` 读取最近记录，自动刷新 A/B/C/D 进度表并更新个人档案。
 - 本机没有安装 `weflow-cli` 时，自动退回粘贴聊天文字、导入导出文件或贴截图模式。
-- 所有个人档案（`~/.hookup-skill/people/<name>.md`）、多目标进度表（`~/.hookup-skill/dashboard.md`）和归档记录只保存在本机 `~/.hookup-skill/`，不写入仓库目录。
+- 所有个人档案（`~/.hookup-skill/people/<name>.md`）、多目标进度表（`~/.hookup-skill/dashboard.md`）和归档记录只保存在本机 `~/.hookup-skill/`，不写入仓库目录。说话习惯档案 `~/.hookup-skill/voice-profile.md` 也一样，只存在本机。
 
 ---
 
@@ -173,6 +173,7 @@ hookup-skill/
 └── skills/
     ├── hookup/
     │   ├── SKILL.md
+    │   ├── assets/voice-profile.md
     │   └── references/composition-contract.md
     ├── hookup-profile/SKILL.md
     ├── hookup-screen/SKILL.md
@@ -185,7 +186,7 @@ hookup-skill/
     │       ├── goals/      hookup, fwb, situationship, dating
     │       ├── states/     state-machine
     │       ├── personas/   communication-styles
-    │       └── core/       examples-and-boundaries
+    │       └── core/       examples-and-boundaries, culture-calibration
     ├── hookup-moments/SKILL.md
     ├── hookup-goal/SKILL.md
     ├── hookup-rescue/SKILL.md
@@ -214,6 +215,9 @@ hookup-skill/
 - [dating-master-skill](https://github.com/YixiaJack/dating-master-skill)
 - [goutoujunshi](https://github.com/powerycy/goutoujunshi)
 - [HowToGetAlongWithGirls](https://github.com/Mayuqi-crypto/HowToGetAlongWithGirls)
+- [claude-dating-skills](https://github.com/joshpocock/claude-dating-skills)（说话习惯档案、主页改前改后打分、跨对象复盘的思路）
+- [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer)（改主页前先反问、挖用户自己的真实素材）
+- [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating)（它指出欧美数据换地区不一定通用，四个语境圈的校准由此补上）
 - `tong-jincheng-skill`（给台阶、自我炫耀容易变成反向信号、不靠冷落考验人性）
 
 书籍只提炼可执行判断：Mark Manson *Models*、Aziz Ansari & Eric Klinenberg *Modern Romance*、Amir Levine & Rachel Heller *Attached*、Emily Nagoski *Come As You Are*、Dossie Easton & Janet Hardy *The Ethical Slut*、Tucker Max & Geoffrey Miller *Mate*、Robert Glover *No More Mr. Nice Guy*、Robert Greene *The Art of Seduction*。

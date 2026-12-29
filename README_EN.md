@@ -122,17 +122,17 @@ Not sure which skill fits? Call the router, `/hookup` (or `$hookup` in Codex). I
 
 | Skill | What it handles |
 | --- | --- |
-| `hookup` | The router. Looks at what you sent, picks one skill or chains a few, and settles rule conflicts |
-| `hookup-profile` | Your photos and bio. Picks and orders 6 to 9 photos, sets the retouching limit, writes bios people can reply to. Hinge prompts and voice prompts included |
+| `hookup` | The router. Looks at what you sent, picks one skill or chains a few, and settles rule conflicts. If you have a voice profile at `~/.hookup-skill/voice-profile.md`, every drafted line follows it |
+| `hookup-profile` | Your photos and bio. Picks and orders 6 to 9 photos, sets the retouching limit, writes bios people can reply to. Hinge prompts and voice prompts included. Before rewriting a bio it asks up to 3 questions to get your real details, and a full review ends with before/after scores from 1 to 10 and the top 3 fixes for today |
 | `hookup-screen` | Ranks several profiles from screenshots by how likely they're real, whether they're active, and style fit |
 | `hookup-safety` | Spots sales accounts, bots and romance scams, including OnlyFans, Snap and Telegram funnels and "move to WhatsApp" crypto pitches. First-date safety checklist |
 | `hookup-move` | Moving off the app: to WeChat on Chinese platforms, or to a number, iMessage, Instagram or WhatsApp on Tinder, Hinge and Bumble. Also when not to ask yet |
-| `hookup-chat` | The texting core. Routes by app, goal, stage and style, and returns a short read plus lines you can send |
+| `hookup-chat` | The texting core. Routes by app, goal, stage and style, and returns a short read plus lines you can send. When you mention a country or city, it can also check a short guide to four cultural contexts |
 | `hookup-moments` | WeChat Moments and social posts: how to comment without looking keen, and what to post so people message you |
 | `hookup-goal` | Works out whether this is heading toward hookup, FWB, a situationship or dating, and flags when you two want different things |
 | `hookup-rescue` | Ghosting, one-word replies, the urge to double text, and stopping after repeated soft rejections |
 | `hookup-offline` | The date itself: where to go, the first 30 minutes, reading comfort, an easy next step, the next-day text, and a polite exit |
-| `hookup-keep` | Tracking several people at once with an A/B/C/D board and a `.md` note per person. Can read WeChat history locally through `weflow-cli` |
+| `hookup-keep` | Tracking several people at once with an A/B/C/D board and a `.md` note per person. Can read WeChat history locally through `weflow-cli`. Ask "what's working for me?" and it reviews patterns across everyone you've talked to |
 
 ---
 
@@ -154,7 +154,7 @@ When rules disagree, the higher one wins:
 
 - If you have the open-source read-only tool [weflow-cli](https://github.com/zhuobichen/weflow-cli) on your Mac, `hookup-keep` calls `weflow-cli sessions`, `weflow-cli messages` or `weflow-cli export-batch` for the contacts you list, then updates the A/B/C/D board and the per-person notes.
 - Without `weflow-cli`, it falls back to pasted chats, exported files or screenshots.
-- Per-person notes (`~/.hookup-skill/people/<name>.md`), the tracker (`~/.hookup-skill/dashboard.md`) and archived records stay in `~/.hookup-skill/` on your machine.
+- Per-person notes (`~/.hookup-skill/people/<name>.md`), the tracker (`~/.hookup-skill/dashboard.md`) and archived records stay in `~/.hookup-skill/` on your machine. So does your voice profile, `~/.hookup-skill/voice-profile.md`.
 
 ---
 
@@ -173,6 +173,7 @@ hookup-skill/
 └── skills/
     ├── hookup/
     │   ├── SKILL.md
+    │   ├── assets/voice-profile.md
     │   └── references/composition-contract.md
     ├── hookup-profile/SKILL.md
     ├── hookup-screen/SKILL.md
@@ -185,7 +186,7 @@ hookup-skill/
     │       ├── goals/      hookup, fwb, situationship, dating
     │       ├── states/     state-machine
     │       ├── personas/   communication-styles
-    │       └── core/       examples-and-boundaries
+    │       └── core/       examples-and-boundaries, culture-calibration
     ├── hookup-moments/SKILL.md
     ├── hookup-goal/SKILL.md
     ├── hookup-rescue/SKILL.md
@@ -214,6 +215,9 @@ The structure and some of the judgement calls draw on these open-source projects
 - [dating-master-skill](https://github.com/YixiaJack/dating-master-skill)
 - [goutoujunshi](https://github.com/powerycy/goutoujunshi)
 - [HowToGetAlongWithGirls](https://github.com/Mayuqi-crypto/HowToGetAlongWithGirls)
+- [claude-dating-skills](https://github.com/joshpocock/claude-dating-skills) (the voice profile, before/after profile scores, and reviewing patterns across matches)
+- [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer) (asking questions first so profile copy comes from real details)
+- [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating) (it notes that US and European data may not carry over elsewhere, which led to the four-context calibration)
 - `tong-jincheng-skill` (giving the other person an easy out, why showing off backfires, not testing people by going cold)
 
 Books, used only for practical judgement: Mark Manson, *Models*; Aziz Ansari and Eric Klinenberg, *Modern Romance*; Amir Levine and Rachel Heller, *Attached*; Emily Nagoski, *Come As You Are*; Dossie Easton and Janet Hardy, *The Ethical Slut*; Tucker Max and Geoffrey Miller, *Mate*; Robert Glover, *No More Mr. Nice Guy*; Robert Greene, *The Art of Seduction*.
