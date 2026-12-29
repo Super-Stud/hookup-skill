@@ -175,7 +175,9 @@ hookup-skill/
     │   ├── SKILL.md
     │   ├── assets/voice-profile.md
     │   └── references/composition-contract.md
-    ├── hookup-profile/SKILL.md
+    ├── hookup-profile/
+    │   ├── SKILL.md
+    │   └── references/exposure-playbook.md
     ├── hookup-screen/SKILL.md
     ├── hookup-safety/SKILL.md
     ├── hookup-move/SKILL.md
