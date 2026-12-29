@@ -1,0 +1,13 @@
+.DS_Store
+*.skill
+*.zip
+*.tar.gz
+node_modules/
+
+# 用户本地档案和微信进度只放在 ~/.hookup-skill/，不要放进仓库
+.hookup-skill/
+hookup-local/
+self-profile.md
+targets.md
+crm.md
+crm/

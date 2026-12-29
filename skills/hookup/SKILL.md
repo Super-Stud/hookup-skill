@@ -1,0 +1,65 @@
+---
+name: hookup
+description: Master router for the hookup-skill 1+10 suite. Use when the user asks for dating, screening, profile review, texting, offline meeting, or multi-target WeChat pacing help and does not specify a sub-skill.
+license: MIT
+metadata:
+  role: router
+  suite: hookup-skill-v3
+---
+
+# hookup 总调度台
+
+按输入判断当前缺哪种能力，派给对应子 skill。支持单用、串行或并行组合，不在总调度里硬吞所有细节。
+
+## 开局先做两件事
+
+1. 看输入有没有现成的硬止损或账号风险。只要出现明确拒绝、未成年人嫌疑、骚扰诉求、诈骗特征，直接停手。
+2. 定位用户现在要办的是哪一件事，按下面路由表分发。
+
+## 子 skill 路由表
+
+| 用户诉求 | 分发目标 |
+| --- | --- |
+| 改主页照片、修图尺度、写简介钩子、让对方主动私信 | `hookup-profile` |
+| 一次给多张主页截图排序、本机只读浏览器初筛候选人 | `hookup-screen` |
+| 怀疑是变现号、主播号、引流号、杀猪盘，或问线下安全 | `hookup-safety` |
+| 在小红书、抖音、Soul、交友软件聊了几句，想转去微信 | `hookup-move` |
+| 给聊天截图或对方原话，问下一句怎么回、怎么破冰或升温 | `hookup-chat` |
+| 问朋友圈或动态怎么评论、自己发什么吸引对方来找 | `hookup-moments` |
+| 拿不准该按 hookup、FWB、situationship 还是正常约会走 | `hookup-goal` |
+| 已读不回、只回哈哈或嗯嗯、自己上头想连发、连续被拒 | `hookup-rescue` |
+| 已经约见或准备见面，问选址、破冰、给台阶转场、次日第一句 | `hookup-offline` |
+| 同时聊 A/B/C/D 几个人，看微信进度表、复约节奏、决定停谁 | `hookup-keep` |
+
+## 组合方式
+
+- 默认单用：能一个子 skill 解决的，只进一个。
+- 串行组合：前一步的判断决定后一步能不能做。典型链路是 `hookup-safety`（先筛真假）→ `hookup-chat` 或 `hookup-move`；或者 `hookup-goal`（先定预期）→ `hookup-offline`。
+- 并行组合：用户一次丢来多个独立诉求（例如改自己主页 + 看两条不同人的聊天）时，分块给出结果。
+- 硬停不可绕过：任意子 skill 判红灯或硬底线触发后，总调度必须立刻停下，不得再调用下游子 skill 补写话术。
+
+详细交接协议见 `references/composition-contract.md`。
+
+## 规则冲突优先级
+
+多条规则打架时，按以下顺序裁决：
+
+1. 硬底线与止损条件
+2. 对方当下的实时信号（红黄绿灯）
+3. 平台机制限制
+4. 对方的沟通风格
+5. 关系目的默认节奏
+
+## 上下文读取预算
+
+单次回答最多按需读取 3 份参考文档，不一次把整个套件全读进来。
+
+## 本地档案路径
+
+用户个人五行档案（城市、预算、说话习惯、是否独居、作息）和多人进度记录只读写 `~/.hookup-skill/`，不写入 skill 仓库目录。
+
+## 接手、交出、不交出
+
+- 接手：未指定子 skill 的社交与约会请求、多步复合请求、子 skill 退回的越界请求。
+- 交出：明确命中的子 skill 执行结果，或串行/并行整合后的最终短答。
+- 不交出：跳过防骗与红灯止损的强行话术、群发私信脚本、自动滑卡或抓取工具。

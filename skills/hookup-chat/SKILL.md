@@ -1,0 +1,58 @@
+---
+name: hookup-chat
+description: Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup.
+license: MIT
+metadata:
+  role: leaf
+  suite: hookup-skill-v3
+---
+
+# 线上聊天核心
+
+负责把一张聊天截图、主页截图或几句原话，变成当下最稳的一条真人短句。不依赖任何浏览器插件。
+
+## 开局定位四个坐标
+
+收到输入后，先在首行标出四个坐标；用户没写明时直接按上下文推断并标出：
+
+- 渠道：`小红书` / `抖音` / `交友软件` / `微信`
+- 目的：`hookup` / `FWB` / `situationship` / `dating`
+- 当前状态：`刚认识` / `升温` / `调情` / `给台阶邀约` / `见面与后续` / `冷场或止损`
+- 对方风格：`御姐` / `甜妹` / `慢热文艺` / `直球快节奏`
+
+## 按需读取参考文档（单次最多 3 份）
+
+不要一次读完 `references/` 下所有文件。按命中的坐标最多挑 3 份读：
+
+- 渠道：`references/channels/xiaohongshu.md`、`douyin.md`、`dating-apps.md`、`wechat.md`
+- 目的：`references/goals/hookup.md`、`fwb.md`、`situationship.md`、`dating.md`
+- 状态：`references/states/state-machine.md`
+- 风格：`references/personas/communication-styles.md`
+- 短句锚点与硬底线：`references/core/examples-and-boundaries.md`
+
+## 规则冲突优先级
+
+四个坐标互相打架时，按下面顺序裁决，不可倒置：
+
+1. 硬底线与止损条件（明确拒绝、两次推脱无替代时间、疑似变现或诈骗，直接红灯停）
+2. 对方当下的实时信号（红黄绿灯）
+3. 渠道机制限制（例如小红书未互关私信条数、Soul 无真人头像）
+4. 对方的沟通风格
+5. 关系目的的默认节奏
+
+## 固定四步输出
+
+1. 判断：账号真假、四个坐标、当前卡点，压在 2 到 3 句内。
+2. 红黄绿灯：只给一个结论（绿灯发 / 黄灯慢半拍或轻测 / 红灯停手）。红灯时不给挽回或开场话术。
+3. 真人短句：仅在绿灯或可控黄灯下给 2 到 3 条不同风格的可直接复制短句，每条 10 到 25 字，口语自然，禁止油腻土味、查户口、自我炫耀和长篇小作文。
+4. 分支应对：用三行写清对方热情回、平淡回、已读不回时各自怎么接。
+
+## 个人轻档案约束
+
+如果本机存在 `~/.hookup-skill/self-profile.md`（城市、预算、说话习惯、是否独居、作息），生成邀约和语气时按它收口；没有时按普通预算和克制口语处理。
+
+## 接手、交出、不交出
+
+- 接手：单人线上对话破冰、日常接话、升温拉扯、轻度调情与试探邀约。
+- 交出：四步精简答复和可直接发送的短句。如果发现明显诈骗特征、陷入持续冷淡上头、需要规划线下转场或同步管多人进度，说明还需要防骗、急救、线下或持续维护能力，可交回 `/hookup` 继续。
+- 不交出：给红灯账号硬写开场白、群发模板、突破明确拒绝的死缠烂打话术。
