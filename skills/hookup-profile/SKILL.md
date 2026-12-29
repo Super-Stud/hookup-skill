@@ -1,6 +1,6 @@
 ---
 name: hookup-profile
-description: Audit and upgrade dating and social profiles for inbound messages. Use when reviewing photos, photo order, retouching limits, or bio hooks on Xiaohongshu, Douyin, dating apps, or WeChat Moments.
+description: Audit and upgrade dating and social profiles for inbound messages. Use when reviewing photos, photo order, retouching limits, or bio hooks on Xiaohongshu, Douyin, dating apps, or WeChat Moments. Also covers Hinge prompts and Tinder or Bumble photo slots.
 license: MIT
 metadata:
   role: leaf
@@ -53,6 +53,14 @@ metadata:
 - 首图：挑脸清楚、自然光、表情最松的那张，放第 1 位。
 - 2 到 6 位：按「全身穿搭 → 做事中 → 街拍 → 具体爱好 → 社交证明」排开，避免连放两张同角度自拍。
 - 裁切与删图：每张标「留 / 裁切后留 / 删」，需要裁切时说清裁掉哪边杂物或拉哪部分比例。
+
+## 海外 Hinge / Tinder / Bumble 展示面
+
+- Hinge 要放满 3 个 Prompt。回答写具体、好接话的细节，不写「I like travel and food」。例：`Together we could: find the best dumplings within 20 minutes of my apartment. Loser pays.` 语音 Prompt 录 15 到 30 秒，讲一件具体的小事，像平时说话，不念稿。
+- Hinge 按地区要求 4 到 6 张照片，Bumble 最多 6 张照片或视频，Tinder 官方建议 4 到 5 张。空位不用硬填，宁可少一张也不放重复或糊的。
+- 看对方的 Dating Intentions（Hinge）或 Relationship Goals，和自己的目的不一致时不要硬凑。
+- 海外常见雷区：浴室对镜自拍、手里拎鱼、健身房镜子自拍、戴墨镜的首图、一排合照认不出哪个是你、车和表。
+- 英文简介写一个具体事实加一个好问的点，例：`Training for a half marathon, currently losing to the hills.`
 
 ## 输出格式
 

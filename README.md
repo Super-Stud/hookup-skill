@@ -1,13 +1,17 @@
 <p align="center">
+  <strong>中文</strong> | <a href="./README_EN.md">English</a>
+</p>
+
+<p align="center">
   <h1>hookup-skill</h1>
 </p>
 
 <p align="center">
-  <strong>别让 AI 替你写油腻小作文。一套懂平台、懂红黄绿灯、能直接复制发出的中文社交与约会 Agent Skills 套件。</strong>
+  <strong>别让 AI 替你写油腻小作文。一套懂平台、懂红黄绿灯、能直接复制发出的社交与约会 Agent Skills 套件，中文平台和海外 Tinder / Hinge / Bumble 都能用。</strong>
 </p>
 
 <p align="center">
-  <sub>Practical adult dating, profile review, screening, texting, offline meetup, and multi-target pacing skills for Chinese platforms (Xiaohongshu, Douyin, Tinder, Bumble, Soul, WeChat).</sub>
+  <sub>Practical adult dating, profile review, screening, texting, offline meetup, and multi-target pacing skills for Chinese platforms (Xiaohongshu, Douyin, Soul, WeChat) and for Tinder, Hinge, Bumble in English.</sub>
 </p>
 
 <p align="center">
@@ -33,12 +37,13 @@
 
 普通 AI 帮你回消息，最容易翻车的是四件事：动辄写三行小作文、满嘴“哈哈真巧”、分不清对方是礼貌敷衍还是有窗口、明明对方已读不回还教你继续追问。
 
-`hookup-skill` 按「**1 个总调度 + 10 个独立子 skill**」拆解，覆盖小红书、抖音、交友软件（Tinder / Bumble / Soul / 探探 / 陌陌）和微信全链路：
+`hookup-skill` 按「**1 个总调度 + 10 个独立子 skill**」拆解，覆盖小红书、抖音、交友软件（Tinder / Bumble / Soul / 探探 / 陌陌）和微信全链路，英文的 Tinder / Hinge / Bumble 另有一套按海外机制写的规则：
 
 - **直接贴截图或文字就能用**：主页截图、聊天截图、6 到 9 张待选照片都可以，不依赖浏览器插件。
 - **四坐标精准路由**：每次只按「渠道 × 目的 × 状态 × 对方风格」按需读取不超过 3 篇参考文档，不把上下文灌成大杂烩。
 - **强制红黄绿灯刹车**：明确什么时候该推、什么时候只发一句短句、连续两次软拒绝立刻停手。
 - **固定四段短答**：每次只输出「局势判断 / 2–3 条可直接复制的短句 / 避雷点 / 下一步观察信号」，没有废话。
+- **语言自动对齐**：中文对话出中文短句；英文对话或英文 Tinder / Hinge / Bumble 截图出自然英文短句，分析仍用你提问的语言。
 - **本机个人档案隔离**：多目标跟进表和每个人的 `.md` 档案只保存在 `~/.hookup-skill/`，绝不写进仓库。
 
 ```mermaid
@@ -46,6 +51,8 @@ flowchart LR
     A[展示面选图<br/>hookup-profile] --> B[选人与防骗<br/>hookup-screen / safety]
     B --> C[转微信私域<br/>hookup-move]
     C --> D[四坐标聊天 & 朋友圈<br/>hookup-chat / moments / goal]
+    C -. 海外 .-> H[换号码 / IG / WhatsApp<br/>约一杯酒或咖啡]
+    H -.-> D
     D --> E[急救止损<br/>hookup-rescue]
     D --> F[线下见面与次日收尾<br/>hookup-offline]
     F --> G[多目标进度与个人档案<br/>hookup-keep]
@@ -156,6 +163,7 @@ npx skills add huangkezhen7-cloud/hookup-skill
 ```text
 hookup-skill/
 ├── README.md
+├── README_EN.md
 ├── LICENSE
 ├── .gitignore
 ├── scripts/
@@ -173,7 +181,7 @@ hookup-skill/
     ├── hookup-chat/
     │   ├── SKILL.md
     │   └── references/
-    │       ├── channels/   xiaohongshu, douyin, dating-apps, wechat
+    │       ├── channels/   xiaohongshu, douyin, dating-apps, wechat, tinder-hinge-bumble
     │       ├── goals/      hookup, fwb, situationship, dating
     │       ├── states/     state-machine
     │       ├── personas/   communication-styles

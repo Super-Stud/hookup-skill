@@ -1,6 +1,6 @@
 ---
 name: hookup
-description: Master router for the hookup-skill 1+10 suite. Use when the user asks for dating, screening, profile review, texting, offline meeting, or multi-target WeChat pacing help and does not specify a sub-skill.
+description: Master router for the hookup-skill 1+10 suite. Use when the user asks for dating, screening, profile review, texting, offline meeting, or multi-target WeChat pacing help and does not specify a sub-skill. Covers Xiaohongshu, Douyin, WeChat, Tinder, Hinge, Bumble. Triggers: dating coach, texting, opener.
 license: MIT
 metadata:
   role: router
@@ -15,6 +15,13 @@ metadata:
 
 1. 看输入有没有现成的硬止损或账号风险。只要出现明确拒绝、未成年人嫌疑、骚扰诉求、诈骗特征，直接停手。
 2. 定位用户现在要办的是哪一件事，按下面路由表分发。
+
+## 语言自动对齐
+
+- 先看对话本身用什么语言。用户贴的是英文聊天或英文 Tinder / Hinge / Bumble 截图，或者对方原话是英文，就按海外规则处理，交给 `hookup-chat` 读取海外渠道文档 `tinder-hinge-bumble.md`，可复制的短句用自然的英文口语。
+- 用户用中文写、截图是中文平台（小红书、抖音、微信、Soul、探探、陌陌、中文区 Tinder / Bumble），短句用自然中文。
+- 判断、红黄绿灯和分支说明，用用户提问时用的语言写。中文用户贴英文截图时，分析用中文，短句保持英文。
+- 用户明确要求某种语言时，以用户要求为准。
 
 ## 子 skill 路由表
 
@@ -56,7 +63,7 @@ metadata:
 
 ## 本地档案路径
 
-用户个人五行档案（城市、预算、说话习惯、是否独居、作息）和多人进度记录只读写 `~/.hookup-skill/`，不写入 skill 仓库目录。
+用户个人轻档案（城市、预算、说话习惯、是否独居、作息）和多人进度记录只读写 `~/.hookup-skill/`，不写入 skill 仓库目录。
 
 ## 接手、交出、不交出
 

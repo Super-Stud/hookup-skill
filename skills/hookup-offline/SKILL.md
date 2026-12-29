@@ -1,6 +1,6 @@
 ---
 name: hookup-offline
-description: Full offline meetup playbook from venue selection and first 30 minutes to face-saving transitions, next-day first text, and clean polite exits.
+description: Full offline meetup playbook from venue selection and first 30 minutes to face-saving transitions, next-day first text, and clean polite exits. Also first drink or coffee dates from Tinder, Hinge, Bumble.
 license: MIT
 metadata:
   role: leaf

@@ -1,6 +1,6 @@
 ---
 name: hookup-move
-description: Transition conversations naturally from Xiaohongshu, Douyin, Soul, or dating apps to WeChat, and judge when NOT to ask for WeChat yet.
+description: Transition conversations naturally from Xiaohongshu, Douyin, Soul, or dating apps to WeChat, and judge when NOT to ask for WeChat yet. For Tinder, Hinge, Bumble in English: moving to a phone number, iMessage, WhatsApp, or Instagram.
 license: MIT
 metadata:
   role: leaf
@@ -38,6 +38,15 @@ metadata:
 - 发具体店名或定位：「我把那家店定位发你微信吧，这边发不了地图」
 - 发照片或歌单：「刚拍了张路过那家店的图，加个微信发你」
 - 敲定见面：「那周四晚上定那家，留个微信好找人」
+
+## 海外 Tinder / Hinge / Bumble：换到号码、iMessage 或 Instagram
+
+- 时机：App 里有来有回大约 5 到 12 条，对方会反问或接梗，再提换地方。
+- 优先要号码。美国和加拿大多用 iMessage/短信，欧洲等地多用 WhatsApp。对方资料写了 Instagram 时也可以换 IG。
+- 理由挂在约见面的具体事情上，比如定哪天喝一杯、发店的位置。不要说「let's move to WhatsApp/Telegram」，刚认识就提这两个软件很像诈骗开场。
+- 可直接发：`easier to sort out a time over text. what's your number?` / `want to swap igs? easier to send you the place`
+- 对方说先在 App 里聊，回 `all good, here's fine`，继续聊，不追问。
+- 对方一匹配就主动要求跳到 WhatsApp、Telegram 或 Snapchat，先按 `hookup-safety` 的海外红灯核对。
 
 ## 输出格式
 

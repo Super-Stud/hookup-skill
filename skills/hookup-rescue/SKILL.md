@@ -1,6 +1,6 @@
 ---
 name: hookup-rescue
-description: Emergency stop and recovery for ghosting, dry replies ("哈哈/嗯嗯"), user over-investing or triple-texting, and repeated soft rejections.
+description: Emergency stop and recovery for ghosting, dry replies ("哈哈/嗯嗯"), user over-investing or triple-texting, and repeated soft rejections. Works for WeChat and for Tinder, Hinge, Bumble texting.
 license: MIT
 metadata:
   role: leaf

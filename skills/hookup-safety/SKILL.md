@@ -1,6 +1,6 @@
 ---
 name: hookup-safety
-description: Screen suspicious accounts for commercial, livestream, bot, or pig-butchering scams and provide offline meeting safety checks. Use before messaging suspicious profiles or meeting someone new.
+description: Screen suspicious accounts for commercial, livestream, bot, or pig-butchering scams and provide offline meeting safety checks. Use before messaging suspicious profiles or meeting someone new. Includes Tinder, Hinge, Bumble scam and funnel red flags.
 license: MIT
 metadata:
   role: leaf
@@ -19,6 +19,15 @@ metadata:
 - 刚聊两句就主动要加微信、QQ 或跳去第三方小众聊天软件，或者急着聊投资、币圈、副业、博彩、买茶叶、代付红包。
 - 拒绝任何正常日常细节提问，回复像脚本模板，对不上你刚问的问题。
 - 疑似未成年人。只要年龄存疑，立刻停止全部互动。
+
+## 海外交友软件红灯
+
+- 简介或照片里挂 OnlyFans、Snapchat、Telegram 链接或用户名，或者写「subscribe」「link in bio」「DM me on snap」。
+- 写「not active here, add my IG @...」「find me on insta」这类把人导去 Instagram 涨粉或卖内容的号。
+- 刚匹配就催你转到 WhatsApp、Telegram、Signal，随后聊投资、加密货币、外汇、「我叔叔教我的平台」。这是杀猪盘常见路线。
+- 要你 Venmo、Cash App、PayPal、买礼品卡，或者资料写着「venmo me」。
+- 照片像模特或网红精修图，没有本地生活痕迹，拒绝视频通话，说自己在海外工作、军人、石油平台或医生。
+- 约你去某个网站「验证身份」，或者发来链接让你填银行卡。
 
 ## 灰灯观察项
 

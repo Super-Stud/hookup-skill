@@ -1,6 +1,6 @@
 ---
 name: hookup-chat
-description: Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup.
+description: Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup. Works for Xiaohongshu, Douyin, WeChat, and English Tinder, Hinge, Bumble chats. Triggers: dating coach, texting, opener.
 license: MIT
 metadata:
   role: leaf
@@ -15,7 +15,7 @@ metadata:
 
 收到输入后，先在首行标出四个坐标；用户没写明时直接按上下文推断并标出：
 
-- 渠道：`小红书` / `抖音` / `交友软件` / `微信`
+- 渠道：`小红书` / `抖音` / `交友软件` / `微信` / `海外交友软件`（英文 Tinder / Hinge / Bumble）
 - 目的：`hookup` / `FWB` / `situationship` / `dating`
 - 当前状态：`刚认识` / `升温` / `调情` / `给台阶邀约` / `见面与后续` / `冷场或止损`
 - 对方风格：`御姐` / `甜妹` / `慢热文艺` / `直球快节奏`
@@ -24,11 +24,17 @@ metadata:
 
 不要一次读完 `references/` 下所有文件。按命中的坐标最多挑 3 份读：
 
-- 渠道：`references/channels/xiaohongshu.md`、`douyin.md`、`dating-apps.md`、`wechat.md`
+- 渠道：`references/channels/xiaohongshu.md`、`douyin.md`、`dating-apps.md`（中文区交友软件，含 Soul、探探、陌陌、中文区 Tinder / Bumble）、`wechat.md`、`tinder-hinge-bumble.md`（英文 Tinder / Hinge / Bumble）
 - 目的：`references/goals/hookup.md`、`fwb.md`、`situationship.md`、`dating.md`
 - 状态：`references/states/state-machine.md`
 - 风格：`references/personas/communication-styles.md`
 - 短句锚点与硬底线：`references/core/examples-and-boundaries.md`
+
+## 语言自动对齐
+
+- 对方的消息或截图是英文，或者是英文界面的 Tinder / Hinge / Bumble：渠道坐标标 `海外交友软件`，读 `references/channels/tinder-hinge-bumble.md`，可复制短句用自然英文口语，长度不套 10 到 25 字的中文限制，一条只放一个点。
+- 中文平台或中文对话：短句用自然中文。
+- 判断和分支说明用用户提问的语言。中文用户贴英文截图时，分析写中文，短句保持英文原文。
 
 ## 规则冲突优先级
 
