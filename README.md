@@ -68,7 +68,7 @@ On Chinese platforms "move off the app" means moving to WeChat. On Tinder, Hinge
 ### Option 1: install all 11 skills with the script
 
 ```bash
-git clone https://github.com/huangkezhen7-cloud/hookup-skill.git
+git clone https://github.com/Super-Stud/hookup-skill.git
 cd hookup-skill
 ./scripts/install.sh --target all
 ```
@@ -105,7 +105,7 @@ Since `hookup-skill` uses the standard `SKILL.md` format, you can run it on any 
 ### Option 2: the `skills` CLI
 
 ```bash
-npx skills add huangkezhen7-cloud/hookup-skill
+npx skills add Super-Stud/hookup-skill
 ```
 
 ---
@@ -293,7 +293,7 @@ flowchart LR
 ### 方式一：脚本一键安装全部 11 个 skill（推荐）
 
 ```bash
-git clone https://github.com/huangkezhen7-cloud/hookup-skill.git
+git clone https://github.com/Super-Stud/hookup-skill.git
 cd hookup-skill
 ./scripts/install.sh --target all
 ```
@@ -330,7 +330,7 @@ cd hookup-skill
 ### 方式二：使用 `skills` CLI
 
 ```bash
-npx skills add huangkezhen7-cloud/hookup-skill
+npx skills add Super-Stud/hookup-skill
 ```
 
 ---
