@@ -9,6 +9,8 @@ TARGET="all"
 MODE="symlink"
 ACTION="install"
 DRY_RUN=0
+COPY_MARKER=".hookup-skill-managed"
+OWNER="Super-Stud/hookup-skill"
 
 usage() {
   cat <<'EOF'
@@ -20,7 +22,7 @@ Options:
   --target <name>  Destination tool directory (default: all)
                    Supported targets:
                      claude     ~/.claude/skills
-                     codex      ~/.codex/skills
+                     codex      ~/.agents/skills
                      gemini     ~/.gemini/skills
                      opencode   ~/.config/opencode/skills
                      cursor     ~/.cursor/skills
@@ -30,7 +32,7 @@ Options:
                      agents     ~/.agents/skills (shared AgentSkills path)
                      all        claude + codex + gemini + agents
   --copy           Copy skill folders instead of symlinking
-  --uninstall      Remove installed hookup* skills from target(s)
+  --uninstall      Remove only links to this checkout and marked copies
   --dry-run        Print planned actions without changing files
   -h, --help       Show this help message
 EOF
@@ -75,7 +77,10 @@ case "$TARGET" in
     DEST_DIRS=("${HOME}/.claude/skills")
     ;;
   codex)
-    DEST_DIRS=("${HOME}/.codex/skills")
+    DEST_DIRS=("${HOME}/.agents/skills")
+    if [[ "$ACTION" == "uninstall" ]]; then
+      DEST_DIRS+=("${HOME}/.codex/skills")
+    fi
     ;;
   gemini)
     DEST_DIRS=("${HOME}/.gemini/skills")
@@ -99,7 +104,10 @@ case "$TARGET" in
     DEST_DIRS=("${HOME}/.agents/skills")
     ;;
   all)
-    DEST_DIRS=("${HOME}/.claude/skills" "${HOME}/.codex/skills" "${HOME}/.gemini/skills" "${HOME}/.agents/skills")
+    DEST_DIRS=("${HOME}/.claude/skills" "${HOME}/.gemini/skills" "${HOME}/.agents/skills")
+    if [[ "$ACTION" == "uninstall" ]]; then
+      DEST_DIRS+=("${HOME}/.codex/skills")
+    fi
     ;;
   *)
     echo "Error: invalid target '${TARGET}'. Run with --help to see supported targets." >&2
@@ -114,8 +122,10 @@ fi
 
 SKILLS=()
 while IFS= read -r skill_dir; do
-  SKILLS+=("$(basename "$skill_dir")")
-done < <(find "$SKILLS_SRC" -mindepth 1 -maxdepth 1 -type d -name 'hookup*' | sort)
+  if [[ -f "$skill_dir/SKILL.md" && ! -L "$skill_dir/SKILL.md" ]]; then
+    SKILLS+=("$(basename "$skill_dir")")
+  fi
+done < <(find "$SKILLS_SRC" -mindepth 1 -maxdepth 1 -type d \( -name hookup -o -name 'hookup-*' \) | sort)
 
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   echo "Error: no hookup* skills found in ${SKILLS_SRC}" >&2
@@ -139,35 +149,58 @@ for dest_root in "${DEST_DIRS[@]}"; do
   for skill in "${SKILLS[@]}"; do
     src="${SKILLS_SRC}/${skill}"
     dst="${dest_root}/${skill}"
+    receipt="${OWNER}:${skill}"
 
     if [[ "$ACTION" == "uninstall" ]]; then
-      if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "  [dry-run] remove ${dst}"
+      if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+          echo "  [dry-run] unlink ${dst}"
+        else
+          rm "$dst"
+          echo "  unlinked ${dst}"
+        fi
+      elif [[ ! -L "$dst" && -d "$dst" && ! -L "$dst/$COPY_MARKER" && -f "$dst/$COPY_MARKER" ]] &&
+           [[ "$(<"$dst/$COPY_MARKER")" == "$receipt" ]]; then
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+          echo "  [dry-run] remove managed copy ${dst}"
+        else
+          rm -rf "$dst"
+          echo "  removed managed copy ${dst}"
+        fi
       elif [[ -L "$dst" || -e "$dst" ]]; then
-        rm -rf "$dst"
-        echo "  removed ${dst}"
+        echo "  skip (not managed by this installer) ${dst}"
       else
         echo "  skip (not installed) ${dst}"
       fi
       continue
     fi
 
+    if [[ -L "$dst" || -e "$dst" ]]; then
+      if [[ "$MODE" == "symlink" && -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+        echo "  already linked ${dst}"
+      else
+        echo "  skip (destination exists; left unchanged) ${dst}"
+      fi
+      continue
+    fi
+
     if [[ "$DRY_RUN" -eq 1 ]]; then
       if [[ "$MODE" == "symlink" ]]; then
-        echo "  [dry-run] ln -sfn ${src} ${dst}"
+        echo "  [dry-run] link ${dst} -> ${src}"
       else
-        echo "  [dry-run] cp -R ${src} ${dst}"
+        echo "  [dry-run] create managed copy ${dst}"
       fi
+    elif [[ "$MODE" == "symlink" ]]; then
+      ln -s "$src" "$dst"
+      echo "  linked ${skill} -> ${dst}"
     else
-      if [[ -L "$dst" || -e "$dst" ]]; then
-        rm -rf "$dst"
-      fi
-      if [[ "$MODE" == "symlink" ]]; then
-        ln -s "$src" "$dst"
-        echo "  linked ${skill} -> ${dst}"
-      else
-        cp -R "$src" "$dst"
+      # Reserve the path before copying so an existing directory is never merged.
+      mkdir "$dst"
+      if cp -R "$src/." "$dst" && (set -o noclobber; printf '%s\n' "$receipt" > "$dst/$COPY_MARKER"); then
         echo "  copied ${skill} -> ${dst}"
+      else
+        echo "Error: copy did not complete; inspect ${dst} before retrying." >&2
+        exit 1
       fi
     fi
   done

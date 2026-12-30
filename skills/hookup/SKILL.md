@@ -1,6 +1,7 @@
 ---
 name: hookup
-description: Route adult hookup, casual dating, texting, screening, and meetup requests to the right hookup-skill. Triggers include 约炮, 只约不谈, casual hookup, FWB, texting, and opener.
+description: >-
+  Route adult hookup, casual dating, texting, screening, meetup, and user-provided chat review requests to a hookup-skill. Triggers include 约炮, 只约不谈, casual hookup, FWB, texting, and opener.
 license: MIT
 metadata:
   role: router
@@ -13,10 +14,11 @@ metadata:
 
 ## 开局先做两件事
 
-1. 明确拒绝、年龄存疑或骚扰诉求，直接停。正在被堵、被威胁或不能安全离开，先给安全求助动作。其余账号、钱款或见面风险先交 `hookup-safety`，不把单个主页线索当硬停。
+1. 正在被堵、被威胁或不能安全离开，先给安全求助动作。断联要求、年龄存疑或骚扰诉求不做推进；明确只拒绝某件事就停那件事。其余账号、钱款或见面风险先交 `hookup-safety`，不把单个主页线索当硬停。
 2. 定位用户现在要办的是哪一件事，按下面路由表分发。
 
 用户明确说「约炮」「只约不谈」或 `hookup`，目的就是 `hookup`，直接按这个目标给下一步，不改成认真约会，也不用先问四选一。只是调用 `$hookup` 或问「怎么回」，不代表用户选了短期关系。「随便聊聊」也不算对方表达了短期意愿。
+还在等对方回消息，就优先处理止损，不转去朋友圈或评论模块找补发理由，不换平台、不设重试时间。自然聊完且没有待回消息、拒绝或持续单边互动，有真实新话题时可以接一次。已确认的见面计划确有变化，只发必要的行程通知，不夹带推进话术。
 
 ## 语言自动对齐
 
@@ -45,7 +47,7 @@ metadata:
 - 默认单用：能一个子 skill 解决的，只进一个。
 - 串行组合：前一步的判断决定后一步能不能做。典型链路是 `hookup-safety`（先筛真假）→ `hookup-chat` 或 `hookup-move`；或者 `hookup-goal`（先定预期）→ `hookup-offline`。
 - 并行组合：用户一次丢来多个独立诉求（例如改自己主页 + 看两条不同人的聊天）时，分块给出结果。
-- 硬停不可绕过：任意子 skill 判红灯或硬底线触发后，总调度不再调用下游技能继续当次推进；仍可给脱险、求助或止损动作。
+- 硬停不可绕过：任何子 skill 判红灯，不得换模块补写同一方向的话术；仍可给脱险、求助或止损动作。要求断联时不再联系对方；只拒绝换平台或见面时，对方主动接回普通话题也不撤回拒绝。
 
 详细交接协议见 `references/composition-contract.md`。
 
@@ -66,6 +68,8 @@ metadata:
 ## 本地档案路径
 
 用户个人轻档案（城市、预算、说话习惯、是否独居、作息）和多人进度记录只读写 `~/.hookup-skill/`，不写入 skill 仓库目录。
+
+涉及其他人的聊天或档案，默认只分析用户本轮提供的材料。不自动扫描旧档，不因用户贴了聊天就保存。查看指定档案和确认写入摘要是两项不同的授权。
 
 ## 说话习惯档案（可选）
 
