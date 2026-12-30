@@ -2,14 +2,14 @@
   <img src="assets/hookup-icon.jpg" width="140" height="140" alt="hookup-skill logo" />
 </p>
 
-<h1 align="center">hookup-skill</h1>
+<h1 align="center">约炮skill / hookup-skill</h1>
 
 <p align="center">
-  <strong>AI that actually helps you get laid instead of writing simp essays. 1+10 Agent Skills for Tinder, Hinge, Bumble, Xiaohongshu & WeChat.</strong>
+  <strong>Short, screenshot-first advice for consenting adults. Know what to send and when to stop.</strong>
 </p>
 
 <p align="center">
-  <sub>教 AI 帮你把人约出来，而不是替你写舔狗小作文。覆盖国内外主流平台的 1+10 约炮与撩妹 Agent Skills。</sub>
+  <sub>贴截图或原话，先看该不该发。能发就说人话，该停就不凑话术。</sub>
 </p>
 
 <p align="center">
@@ -24,6 +24,17 @@
 
 ---
 
+| 对方怎么回 | 下一步 |
+| --- | --- |
+| 「最近忙」 | 收住这次邀约。不补一句「那下周呢」。 |
+| 「周五忙，周日行」 | 接周日，定时间和地点。 |
+
+```bash
+npx skills add Super-Stud/hookup-skill
+```
+
+装好试一句：`$hookup 对方回「最近忙」，我还要再约吗？`（其他客户端可用 `/hookup`。）
+
 <a id="english"></a>
 
 # English
@@ -34,12 +45,14 @@ Ask a plain AI to reply to a match and you usually get one of four things: a thr
 
 `hookup-skill` is one router plus ten smaller skills. Paste a screenshot or the text of a chat and it tells you where things stand and gives you two or three short lines to send.
 
-- **Tinder, Hinge, Bumble, done properly.** Hinge comments land on the specific prompt or photo. Bumble follows the current rules: since August 2026 either person can send the opening message, and the window is 72 hours. Tinder openers stay short and tied to a photo.
+**Here for a hookup?** Say so in your prompt. When the match asks what you're looking for, say it plainly: `I'm looking for a hookup, not a relationship. What about you?` If you both want that and they're asking when to meet, suggest a time and public place. You don't need to move to another app or keep flirting first.
+
+- **Tinder, Hinge and Bumble.** Use a specific prompt, photo or profile detail and follow the messaging controls you see in the app.
 - **Chinese platforms too.** Xiaohongshu, Douyin, Soul, Tantan, Momo and WeChat each have their own rules.
 - **Language follows the chat.** English chat or an English screenshot gets casual English lines. Chinese chat gets natural Chinese. The reasoning comes back in whatever language you asked in.
-- **It knows when to stop.** Two soft rejections in a row, a clear no, or a profile that looks like a scam, and it tells you to stop instead of writing a comeback.
+- **It knows when to stop.** A clear no, repeated declined invitations, or a concrete risk like being asked to send money before meeting calls for a stop, not a comeback.
 - **Small reads.** Each answer pulls at most three reference files, picked by app, goal, stage and the other person's style.
-- **Your notes stay on your machine.** Per-person notes and the multi-person tracker live in `~/.hookup-skill/`, never in the repo.
+- **No chat notes by default.** Optional, approved notes stay outside the repo in `~/.hookup-skill/`. Chat input may still be processed by your model provider.
 
 ```mermaid
 flowchart LR
@@ -79,7 +92,7 @@ Install to one tool only, preview first, or remove:
 
 ```bash
 ./scripts/install.sh --target claude     # ~/.claude/skills/
-./scripts/install.sh --target codex      # ~/.codex/skills/
+./scripts/install.sh --target codex      # ~/.agents/skills/
 ./scripts/install.sh --target gemini     # ~/.gemini/skills/
 ./scripts/install.sh --target opencode   # ~/.config/opencode/skills/
 ./scripts/install.sh --target cursor     # ~/.cursor/skills/
@@ -92,17 +105,7 @@ Install to one tool only, preview first, or remove:
 
 No CLI? **Grok Bot** supports `SKILL.md` natively, and in web chats (**Grok, Gemini, ChatGPT, DeepSeek, GLM, Kimi**), you can upload the `SKILL.md` you need plus its relevant `references/` file straight into your chat or project knowledge.
 
-### Which Model Works Best?
-
-Since `hookup-skill` uses the standard `SKILL.md` format, you can run it on any model via OpenCode, OpenClaw, Grok Bot, or web chats:
-
-| Model | Best For | Note |
-| --- | --- | --- |
-| **Grok** | Flirting, banter, direct moves | Least preachy and loosest tone — rarely lectures you when things get flirty |
-| **DeepSeek** | Chinese texting & humor | Natural Chinese internet slang, zero translation stiffness, very cheap |
-| **GLM** | Budget Chinese daily texting | Smooth Chinese phrasing and low API cost via OpenCode / Claude Code |
-| **Gemini** | Photo audits & long screenshots | Strong multi-image reading and long context for `hookup-profile` and `hookup-keep` |
-| **Claude / Codex (GPT)** | Strict routing & multi-target CRM | Most disciplined on 4-coordinate rules and red/yellow/green brakes, though slightly more cautious on blunt hookup phrasing |
+The script skips existing paths. Uninstall only removes links to this checkout and copies marked by this installer. Old unmarked copies or links to another checkout are left alone. The default symlinks follow checkout updates; to refresh a managed `--copy` snapshot, review it, uninstall, then copy again.
 
 ### Option 2: the `skills` CLI
 
@@ -146,7 +149,7 @@ Not sure which skill fits? Call the router, `/hookup` (or `$hookup` in Codex). I
 | `hookup-goal` | Works out whether this is heading toward hookup, FWB, a situationship or dating, and flags when you two want different things |
 | `hookup-rescue` | Ghosting, one-word replies, the urge to double text, and stopping after repeated soft rejections |
 | `hookup-offline` | The date itself: where to go, the first 30 minutes, reading comfort, an easy next step, the next-day text, and a polite exit |
-| `hookup-keep` | Tracking several people at once with an A/B/C/D board and a `.md` note per person. Can read WeChat history locally through `weflow-cli`. Ask "what's working for me?" and it reviews patterns across everyone you've talked to |
+| `hookup-keep` | Reviews the conversations you provide; creates anonymized notes only with approval |
 
 ---
 
@@ -156,19 +159,15 @@ When rules disagree, the higher one wins:
 
 1. **Hard limits and stop conditions** (a no, discomfort, two soft rejections)
 2. **The other person's current signals** (green, yellow, red)
-3. **App mechanics** (Bumble's 72-hour window, Hinge likes on a specific prompt, WeChat and Xiaohongshu message limits)
+3. **App mechanics** (use the message controls and limits you actually see)
 4. **Their communication style** (slow to warm up, dry, jokey, expressive)
 5. **The default pace for the goal** (hookup, FWB, situationship, dating)
 
 ---
 
-## Privacy and optional `weflow-cli`
+## Privacy and local notes
 
-`hookup-keep` contains **no WeChat database decryption code**.
-
-- If you have the open-source read-only tool [weflow-cli](https://github.com/zhuobichen/weflow-cli) on your Mac, `hookup-keep` calls `weflow-cli sessions`, `weflow-cli messages` or `weflow-cli export-batch` for the contacts you list, then updates the A/B/C/D board and the per-person notes.
-- Without `weflow-cli`, it falls back to pasted chats, exported files or screenshots.
-- Per-person notes (`~/.hookup-skill/people/<name>.md`), the tracker (`~/.hookup-skill/dashboard.md`) and archived records stay in `~/.hookup-skill/` on your machine. So does your voice profile, `~/.hookup-skill/voice-profile.md`.
+Paste a redacted excerpt or select the export you want to share. The skill does not access the WeChat database. Reviewing is not permission to save: by default, the result stays in the reply. If you ask to save, review the anonymized summary and path before it writes to `~/.hookup-skill/`. Keeping a file locally does not make model processing local.
 
 ---
 
@@ -215,7 +214,11 @@ hookup-skill/
 
 ## Evals
 
-`evals/scenarios.md` has 18 scenarios covering routing, screening, texting, stopping, first dates and tracking several people. Rerun them after changing any rules.
+[Behavior scenarios](evals/scenarios.md) cover routing, screening, texting, first dates, stopping and privacy. Use the same inputs through the router and the relevant leaf skills. CI checks installation and skill metadata on pull requests; it does not run model evaluations.
+
+[Meeting-risk evals](evals/meeting-risk.md) add 30 original multi-turn comparisons (60 branches) for false alarms, missed warnings and warning timing. These are fictional test cases, not reported incidents.
+
+Six more [source-informed comparisons](evals/meeting-risk-sourced.md) link to a [GitHub source index](evals/safety-sources.md) that distinguishes scam analyses, staged examples and synthetic research dialogues.
 
 ---
 
@@ -234,6 +237,8 @@ The structure and some of the judgement calls draw on these open-source projects
 - [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer) (asking questions first so profile copy comes from real details)
 - [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating) (it notes that US and European data may not carry over elsewhere, which led to the four-context calibration)
 - `tong-jincheng-skill` (giving the other person an easy out, why showing off backfires, not testing people by going cold)
+
+Safety design references on GitHub: [HowToAvoidScams](https://github.com/QERSSD/HowToAvoidScams) (scenario coverage and urgency), [Scammer.skill](https://github.com/naxiaoduo/Scammer.skill) (stage-aware advice), [automatic-romancescam-digger](https://github.com/gsuareztangil/automatic-romancescam-digger) (separating evidence types), and [love-lies](https://github.com/Offensive-AI-Lab/love-lies) (multi-turn evaluation). No third-party code, datasets or case text are bundled for this workflow.
 
 Books, used only for practical judgement: Mark Manson, *Models*; Aziz Ansari and Eric Klinenberg, *Modern Romance*; Amir Levine and Rachel Heller, *Attached*; Emily Nagoski, *Come As You Are*; Dossie Easton and Janet Hardy, *The Ethical Slut*; Tucker Max and Geoffrey Miller, *Mate*; Robert Glover, *No More Mr. Nice Guy*; Robert Greene, *The Art of Seduction*.
 
@@ -255,6 +260,8 @@ MIT
 
 ## 30 秒看懂它能干嘛
 
+**只约不谈，直接说。** 贴聊天截图，告诉 `/hookup`「我只想约，不找对象」。对方问你找什么，就照实说。对方说「可以先见见，但别想太多」，那就只约一杯，不替对方答应别的。只回「哈哈」不算接了邀约；主动给了时间，就接着定地点。
+
 普通 AI 帮你回消息，最容易翻车的是四件事：动辄写三行小作文、满嘴“哈哈真巧”、分不清对方是礼貌敷衍还是有窗口、明明对方已读不回还教你继续追问。
 
 `hookup-skill` 按「**1 个总调度 + 10 个独立子 skill**」拆解，覆盖小红书、抖音、交友软件（Tinder / Bumble / Soul / 探探 / 陌陌）和微信全链路，英文的 Tinder / Hinge / Bumble 另有一套按海外机制写的规则：
@@ -264,7 +271,7 @@ MIT
 - **强制红黄绿灯刹车**：明确什么时候该推、什么时候只发一句短句、连续两次软拒绝立刻停手。
 - **固定四段短答**：每次只输出「局势判断 / 2–3 条可直接复制的短句 / 避雷点 / 下一步观察信号」，没有废话。
 - **语言自动对齐**：中文对话出中文短句；英文对话或英文 Tinder / Hinge / Bumble 截图出自然英文短句，分析仍用你提问的语言。
-- **本机个人档案隔离**：多目标跟进表和每个人的 `.md` 档案只保存在 `~/.hookup-skill/`，绝不写进仓库。
+- **默认不建档**：只分析你给的内容。明确确认保存后，匿名摘要才写进 `~/.hookup-skill/`，不写进仓库。
 
 ```mermaid
 flowchart LR
@@ -284,7 +291,7 @@ flowchart LR
 
 **场景**：小红书刷到一个 12 赞的手冲咖啡贴，刚认识，想自然搭话（偏轻松短线，但不想显得油腻或一上来要微信）。
 
-| 普通 AI 常见回复 | `hookup-skill` 实测输出（`hookup` → `hookup-chat`） |
+| 普通 AI 风格示例 | `hookup-skill` 输出示例（`hookup` → `hookup-chat`） |
 | --- | --- |
 | “哇塞！你拍的手冲咖啡好有氛围感呀！我也超级喜欢喝手冲，感觉你是个很有生活品味的人～不知道方不方便交个朋友加个微信，以后可以一起探店呀哈哈！” | **局势判断**：黄灯。小红书冷启动第一句不要提微信、不要直接约、不要连发评论加私信。<br>**可直接发的短句**：<br>1. `这支豆子看着烘焙度挺浅的，喝起来偏果酸吗`（稳妥）<br>2. `杯子配这光挺好看，你自己冲还是店里拍的`（轻松）<br>**避雷**：别夸“很有品味”，别第一句就问探店或要微信。<br>**观察信号**：对方只回“是呀/还好”就不追；如果主动聊豆子或店名，再接第二句。 |
 
@@ -304,7 +311,7 @@ cd hookup-skill
 
 ```bash
 ./scripts/install.sh --target claude     # ~/.claude/skills/
-./scripts/install.sh --target codex      # ~/.codex/skills/
+./scripts/install.sh --target codex      # ~/.agents/skills/
 ./scripts/install.sh --target gemini     # ~/.gemini/skills/
 ./scripts/install.sh --target opencode   # ~/.config/opencode/skills/
 ./scripts/install.sh --target cursor     # ~/.cursor/skills/
@@ -317,17 +324,7 @@ cd hookup-skill
 
 不用命令行也能用：**Grok Bot** 原生支持 `SKILL.md`；在网页版 **Grok、Gemini、ChatGPT、DeepSeek、GLM（智谱）、Kimi、豆包** 中，直接把对应子 skill 的 `SKILL.md` 和参考文档传进对话或项目知识库就行。
 
-### 底层模型怎么选
-
-这套标准 `SKILL.md` 在 OpenCode、OpenClaw、Grok Bot 或网页端都能自由切换模型：
-
-| 模型 | 最擅长的场景 | 实战评价 |
-| --- | --- | --- |
-| **Grok** | 暧昧推拉、直球推进、接梗 | 尺度最松、最不爱说教，不容易动不动给你上思想品德课 |
-| **DeepSeek** | 中文聊天、小红书/微信网感 | 中文口语和玩梗非常自然、几乎零翻译腔，价格便宜 |
-| **GLM（智谱）** | 预算敏感的日常中文短句与整理 | 国内通过 OpenCode / Claude Code 接 API 方便又省钱 |
-| **Gemini** | 批量看图选照片、长聊天截图复盘 | 多图理解和长上下文很稳，跑 `hookup-profile` 和 `hookup-keep` 最划算 |
-| **Claude / Codex（GPT）** | 严格按四坐标读文档、管多目标档案 | 规则执行最稳、控红黄绿灯准，但在极直白的约炮措辞上偶尔偏保守 |
+脚本会跳过已有同名路径。卸载只移除指向当前 checkout 的链接，或本安装器标记过的副本；旧版未标记的副本和其他 checkout 的链接都保留。软链接随 checkout 更新；要更新 `--copy` 安装，先检查是否有本地改动，再卸载并重装。
 
 ### 方式二：使用 `skills` CLI
 
@@ -351,8 +348,8 @@ npx skills add Super-Stud/hookup-skill
 # 3. 对方微信只回“哈哈”或已读不回，防止自己上头连发
 /hookup-rescue 我刚发了“周末有空吗”，她隔了 3 小时只回“哈哈最近好忙”，我该怎么接还是先放着？
 
-# 4. 刷新微信里 A / B / C 的进度表和个人档案
-/hookup-keep 帮我更新一下最近跟 A、B、C 的聊天进度，把新聊到的喜好和雷区补进她们各自的档案。
+# 4. 对照几段聊天，只出进度表
+/hookup-keep 这是 A、B、C 最近的聊天摘要，帮我看哪段该接、哪段该停，先不保存。
 ```
 
 ---
@@ -364,14 +361,14 @@ npx skills add Super-Stud/hookup-skill
 | `hookup` | 总调度台。先看输入是什么，决定单用、串行还是并行调用子 skill，管规则冲突优先级和读取预算；本机有说话习惯档案 `~/.hookup-skill/voice-profile.md` 时，写短句的子 skill 都按它来 |
 | `hookup-profile` | 展示面体检与被动吸引。6–9 张照片批量排序与裁切建议、线上抓人且线下不穿帮的修图线、简介钩子；改简介前最多反问 3 个问题挖真实素材，完整体检给改前 / 改后 1–10 分和今天最优先改的 3 件事 |
 | `hookup-screen` | 选人初筛。多张主页截图按真人把握、窗口和风格排序；可选本机只读浏览器初筛，发消息由人拍板 |
-| `hookup-safety` | 防骗与筛号。识别变现号、主播号、简介留微信号、机器人和杀猪盘，补齐线下见面安全清单与红线 |
+| `hookup-safety` | 防骗、付款和线下安全。分开看主页、聊天和现场证据；判断要不要停消费、转账或赴约，不给人贴身份标签 |
 | `hookup-move` | 转私域。从抖音、小红书、Soul、Tinder 评论或私信自然转到微信，标明哪些情况不该要微信 |
 | `hookup-chat` | 线上聊天核心。四坐标路由，含顺杆接梗、观察式冷读、轻推拉、微承诺阶梯、5–8 秒短语音时机与 27+ 组中式正反话术；用户提到国家或城市时，按需读四个语境圈的轻量校准 |
 | `hookup-moments` | 朋友圈与动态。怎么评对方动态不显殷勤、自己发什么能引对方来找你、控制互动频率 |
 | `hookup-goal` | 目的校准。区分 hookup、FWB、situationship、dating 的节奏，提早发现双方预期不一致 |
 | `hookup-rescue` | 急救与止损。处理已读不回、只回哈哈或嗯嗯、上头想连发、连续两次软拒绝后的强制红灯停手 |
 | `hookup-offline` | 线下见面与次日收尾。选址、头 30 分钟破冰、观察舒适度、给台阶自然转场、次日第一句与体面结束 |
-| `hookup-keep` | 持续维护与复约。多目标 A/B/C/D 进度表、每人一份个人 `.md` 档案、复约间隔与淘汰判断；可选接 `weflow-cli` 只读拉微信聊天；问「我最近哪招最管用」时做跨对象复盘 |
+| `hookup-keep` | 对照用户提供的几段聊天，按 A/B/C/D 给进度表和下一步；匿名档案默认关闭 |
 
 ---
 
@@ -387,13 +384,9 @@ npx skills add Super-Stud/hookup-skill
 
 ---
 
-## 可选接入 `weflow-cli` 与隐私隔离
+## 聊天隐私与存档
 
-`hookup-keep` 本身**不包含任何微信数据库解密代码**。
-
-- 如果你在 Mac 上安装了开源只读工具 [weflow-cli](https://github.com/zhuobichen/weflow-cli)，`hookup-keep` 会按你指定的联系人白名单调用 `weflow-cli sessions`、`weflow-cli messages` 或 `weflow-cli export-batch` 读取最近记录，自动刷新 A/B/C/D 进度表并更新个人档案。
-- 本机没有安装 `weflow-cli` 时，自动退回粘贴聊天文字、导入导出文件或贴截图模式。
-- 所有个人档案（`~/.hookup-skill/people/<name>.md`）、多目标进度表（`~/.hookup-skill/dashboard.md`）和归档记录只保存在本机 `~/.hookup-skill/`，不写入仓库目录。说话习惯档案 `~/.hookup-skill/voice-profile.md` 也一样，只存在本机。
+`hookup-keep` 只看你贴的文字、截图，或你明确选中的导出文件，不接入微信聊天库。默认只在回复里给表，不建档。要留档，先确认匿名摘要和文件路径，再写到 `~/.hookup-skill/`；不存聊天原文、截图和可识别信息。文件在本机不代表模型在本机，发材料前请先裁剪、打码。
 
 ---
 
@@ -440,7 +433,11 @@ hookup-skill/
 
 ## 评测
 
-`evals/scenarios.md` 包含 18 个评测场景，覆盖总调度路由、筛号、四坐标聊天、止损急救、线下转场和多目标进度表。修改规则后可逐条重跑检查。
+[行为用例](evals/scenarios.md) 可以同题分别跑总入口和子 Skill。CI 跑安装冲突、卸载归属和元数据校验，不把静态检查当作模型表现。也可本地运行 `bash tests/install.sh` 和 `ruby tests/validate-skills.rb`。
+
+[约见防骗评测](evals/meeting-risk.md)另有 30 组原创多轮对照（60 条分支），同时检查误报、漏报和提醒是否及时。素材为虚构测试，不是报案数据。
+
+另外有 [6 组带出处的原创对照](evals/meeting-risk-sourced.md)，从 [GitHub 来源索引](evals/safety-sources.md)可逐条回查套路分析、阶段示例和合成研究材料。
 
 ---
 
@@ -459,6 +456,8 @@ hookup-skill/
 - [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer)（改主页前先反问、挖用户自己的真实素材）
 - [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating)（它指出欧美数据换地区不一定通用，四个语境圈的校准由此补上）
 - `tong-jincheng-skill`（给台阶、自我炫耀容易变成反向信号、不靠冷落考验人性）
+
+防骗模块参考的 GitHub 项目：[HowToAvoidScams](https://github.com/QERSSD/HowToAvoidScams)（场景和应急分流）、[Scammer.skill](https://github.com/naxiaoduo/Scammer.skill)（按阶段给动作）、[automatic-romancescam-digger](https://github.com/gsuareztangil/automatic-romancescam-digger)（分开看证据来源）、[love-lies](https://github.com/Offensive-AI-Lab/love-lies)（多轮评测）。没有引入这些项目的代码、数据或案例原文。
 
 书籍只提炼可执行判断：Mark Manson *Models*、Aziz Ansari & Eric Klinenberg *Modern Romance*、Amir Levine & Rachel Heller *Attached*、Emily Nagoski *Come As You Are*、Dossie Easton & Janet Hardy *The Ethical Slut*、Tucker Max & Geoffrey Miller *Mate*、Robert Glover *No More Mr. Nice Guy*、Robert Greene *The Art of Seduction*。
 
