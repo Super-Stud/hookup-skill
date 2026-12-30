@@ -1,6 +1,8 @@
 <p align="center">
-  <h1>hookup-skill</h1>
+  <img src="assets/hookup-icon.jpg" width="140" height="140" alt="hookup-skill logo" />
 </p>
+
+<h1 align="center">hookup-skill</h1>
 
 <p align="center">
   <strong>AI that actually helps you get laid instead of writing simp essays. 1+10 Agent Skills for Tinder, Hinge, Bumble, Xiaohongshu & WeChat.</strong>
