@@ -1,6 +1,7 @@
 ---
 name: hookup
-description: Master router for the hookup-skill 1+10 suite. Use when the user asks for dating, screening, profile review, texting, offline meeting, or multi-target WeChat pacing help and does not specify a sub-skill. Covers Xiaohongshu, Douyin, WeChat, Tinder, Hinge, Bumble. Triggers: dating coach, texting, opener.
+description: >-
+  Router for dating advice when the user has not named a sub-skill. Handles profile review, account screening, openers, texting, moving to WeChat, meeting logistics, stopping after rejection, and reviewing user-provided chats. Covers Xiaohongshu, Douyin, WeChat, Tinder, Hinge, and Bumble.
 license: MIT
 metadata:
   role: router
@@ -13,8 +14,10 @@ metadata:
 
 ## 开局先做两件事
 
-1. 看输入有没有现成的硬止损或账号风险。只要出现明确拒绝、未成年人嫌疑、骚扰诉求、诈骗特征，直接停手。
+1. 先处理硬止损和账号风险。断联、未成年迹象、骚扰或诈骗不做推进；只拒绝某个动作时，停那个动作，不替对方扩大或缩小拒绝范围。
 2. 定位用户现在要办的是哪一件事，按下面路由表分发。
+
+还在等对方回消息，就优先处理止损，不转去朋友圈或评论模块找补发理由，不换平台、不设重试时间。自然聊完且没有待回消息、拒绝或持续单边互动，有真实新话题时可以接一次。已确认的见面计划确有变化，只发必要的行程通知，不夹带推进话术。
 
 ## 语言自动对齐
 
@@ -43,7 +46,7 @@ metadata:
 - 默认单用：能一个子 skill 解决的，只进一个。
 - 串行组合：前一步的判断决定后一步能不能做。典型链路是 `hookup-safety`（先筛真假）→ `hookup-chat` 或 `hookup-move`；或者 `hookup-goal`（先定预期）→ `hookup-offline`。
 - 并行组合：用户一次丢来多个独立诉求（例如改自己主页 + 看两条不同人的聊天）时，分块给出结果。
-- 硬停不可绕过：任意子 skill 判红灯或硬底线触发后，总调度必须立刻停下，不得再调用下游子 skill 补写话术。
+- 硬停不可绕过：任何子 skill 判红灯，不得换模块补写同一方向的话术。要求断联时什么也不发；只拒绝换平台或见面时，另一个由对方主动接回的普通话题不等于撤回拒绝。
 
 详细交接协议见 `references/composition-contract.md`。
 
@@ -64,6 +67,8 @@ metadata:
 ## 本地档案路径
 
 用户个人轻档案（城市、预算、说话习惯、是否独居、作息）和多人进度记录只读写 `~/.hookup-skill/`，不写入 skill 仓库目录。
+
+涉及其他人的聊天或档案，默认只分析用户本轮提供的材料。不自动扫描旧档，不因用户贴了聊天就保存。查看指定档案和确认写入摘要是两项不同的授权。
 
 ## 说话习惯档案（可选）
 

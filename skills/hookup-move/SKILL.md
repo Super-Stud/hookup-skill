@@ -1,6 +1,7 @@
 ---
 name: hookup-move
-description: Transition conversations naturally from Xiaohongshu, Douyin, Soul, or dating apps to WeChat, and judge when NOT to ask for WeChat yet. For Tinder, Hinge, Bumble in English: moving to a phone number, iMessage, WhatsApp, or Instagram.
+description: >-
+  Decide whether to suggest moving a mutual conversation from Xiaohongshu, Douyin, Soul, or a dating app to WeChat. Also covers phone numbers, iMessage, WhatsApp, and Instagram for Tinder, Hinge, and Bumble chats in English.
 license: MIT
 metadata:
   role: leaf
@@ -21,7 +22,7 @@ metadata:
 ## 什么时候坚决不转
 
 - 刚评论 1 条、刚匹配不到 3 句。
-- 小红书未互关私信还没收到对方第一条回复（小红书未互关有条数限制，连发直接被折叠）。
+- 上一条没回，或对方已经说留在原平台：不补问、不先发自己的号。对方主动问起另一个普通话题，可以接那个话题，不重提换平台。
 - 对方回复敷衍、间隔很长、明显在客套。
 - 抖音或小红书主页自己挂着微信号（那是引流入口，不是私域窗口）。
 
@@ -34,8 +35,7 @@ metadata:
 
 ## 自然理由（给台阶，不硬要）
 
-不要说「方便加个微信吗」「我很少上这个软件」。换一个和当下话题连着的理由：
-- 发具体店名或定位：「我把那家店定位发你微信吧，这边发不了地图」
+愿意就直接提一次，不编不常用软件或发不了地图的理由：「想接着跟你聊，要不要加微信？在这儿聊也行。」已有真实的便利理由，就接那个话题：
 - 发照片或歌单：「刚拍了张路过那家店的图，加个微信发你」
 - 敲定见面：「那周四晚上定那家，留个微信好找人」
 
@@ -57,7 +57,7 @@ metadata:
 1. 判定：现在能转 / 先再聊几轮 / 红灯别转。
 2. 原因：一句说清卡在哪。
 3. 话术：仅在「能转」时给 2 条 15 到 25 字真人短句；不能转时不给要微信话术，只给留在原平台的一句过渡。
-4. 分支：对方给了就当天加并接原话题；对方说「先在这聊吧」就大方同意，不追问。
+4. 分支：对方明确同意才交换；说留在原平台就不再提；不回就不补，也不跨平台找人。只给建议，不替用户发送或添加。
 
 ## 接手、交出、不交出
 

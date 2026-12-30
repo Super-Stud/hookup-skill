@@ -1,0 +1,19 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n scripts/install.sh && bash -n tests/install.sh
+      - run: bash tests/install.sh
+      - if: runner.os == 'Linux'
+        run: ruby tests/validate-skills.rb

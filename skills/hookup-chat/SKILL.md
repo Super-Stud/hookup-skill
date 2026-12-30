@@ -1,6 +1,7 @@
 ---
 name: hookup-chat
-description: Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup. Works for Xiaohongshu, Douyin, WeChat, and English Tinder, Hinge, Bumble chats. Triggers: dating coach, texting, opener.
+description: >-
+  Help with a chat screenshot or message, a first opener, mutual banter, or a low-pressure meetup. Uses channel, goal, stage, and communication style. Covers Xiaohongshu, Douyin, WeChat, and English Tinder, Hinge, and Bumble chats.
 license: MIT
 metadata:
   role: leaf
@@ -48,12 +49,14 @@ metadata:
 4. 对方的沟通风格
 5. 关系目的的默认节奏
 
+直接调用本 skill 时也一样：有未成年迹象不写定向搭讪或调情；明确拒绝或不适就停相应方向，要求断联则不发。上一条还没回就不补消息、不换渠道、不定时重试。自然聊完且没有这些信号时，有具体新话题才可开一次。
+
 ## 固定四步输出
 
 1. 判断：账号真假、四个坐标、当前卡点，压在 2 到 3 句内。
-2. 红黄绿灯：只给一个结论（绿灯发 / 黄灯慢半拍或轻测 / 红灯停手）。红灯时不给挽回或开场话术。
+2. 红黄绿灯：结论只管用户问的动作（发 / 等 / 停）。转微信被拒，不影响对方主动另开的普通话题，但不能借话题重新提微信。红灯时不给该方向的挽回或开场话术。
 3. 真人短句：仅在绿灯或可控黄灯下给 2 到 3 条不同风格的可直接复制短句，每条 10 到 25 字，口语自然，禁止油腻土味、查户口、自我炫耀和长篇小作文。
-4. 分支应对：用三行写清对方热情回、平淡回、已读不回时各自怎么接。
+4. 分支应对：能发时写对方热情、平淡或不回的下一步。不回就不补；当前已该停就不设计重启。
 
 ## 个人轻档案约束
 
