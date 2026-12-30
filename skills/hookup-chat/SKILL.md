@@ -1,6 +1,7 @@
 ---
 name: hookup-chat
-description: Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup. Works for Xiaohongshu, Douyin, WeChat, and English Tinder, Hinge, Bumble chats. Triggers: dating coach, texting, opener.
+description: >-
+  Core online texting engine with 4-coordinate routing (channel, goal, state, communication style). Use when replying to a chat screenshot or message, breaking the ice, escalating banter, or pitching a low-pressure meetup. Works for Xiaohongshu, Douyin, WeChat, and English Tinder, Hinge, Bumble chats. Triggers: dating coach, texting, opener.
 license: MIT
 metadata:
   role: leaf
@@ -16,7 +17,7 @@ metadata:
 收到输入后，先在首行标出四个坐标；用户没写明时直接按上下文推断并标出：
 
 - 渠道：`小红书` / `抖音` / `交友软件` / `微信` / `海外交友软件`（英文 Tinder / Hinge / Bumble）
-- 目的：`hookup` / `FWB` / `situationship` / `dating`
+- 目的：`hookup` / `FWB` / `situationship` / `dating` / `未定`。明确要约炮就选 `hookup`；目的不清楚时不替任一方选短期关系。
 - 当前状态：`刚认识` / `升温` / `调情` / `给台阶邀约` / `见面与后续` / `冷场或止损`
 - 对方风格：`御姐` / `甜妹` / `慢热文艺` / `直球快节奏`
 
@@ -32,6 +33,8 @@ metadata:
 - 短句锚点与硬底线：`references/core/examples-and-boundaries.md`
 - 跨文化校准（可选）：`references/core/culture-calibration.md`。只在用户提到国家或城市、或截图明显是跨文化场景时读，同样算进最多 3 份的预算。对方当下的实时信号永远压过里面的地区默认值。
 
+明确走 `hookup` 且要谈预期或见面时，优先保留渠道和 hookup 目的参考。对方明确愿意见面，就只安排见面，不为凑阶段硬撩或转微信，也不把愿意见当成同意后续。
+
 ## 语言自动对齐
 
 - 对方的消息或截图是英文，或者是英文界面的 Tinder / Hinge / Bumble：渠道坐标标 `海外交友软件`，读 `references/channels/tinder-hinge-bumble.md`，可复制短句用自然英文口语，长度不套 10 到 25 字的中文限制，一条只放一个点。
@@ -42,7 +45,7 @@ metadata:
 
 四个坐标互相打架时，按下面顺序裁决，不可倒置：
 
-1. 硬底线与止损条件（明确拒绝、两次推脱无替代时间、疑似变现或诈骗，直接红灯停）
+1. 硬底线与止损条件（明确拒绝、两次推脱无替代时间、已出现具体风险行为）。只有模糊主页线索不判诈骗；付款和见面风险交回 `/hookup` 走安全判断。
 2. 对方当下的实时信号（红黄绿灯）
 3. 渠道机制限制（例如小红书未互关私信条数、Soul 无真人头像）
 4. 对方的沟通风格
@@ -50,7 +53,7 @@ metadata:
 
 ## 固定四步输出
 
-1. 判断：账号真假、四个坐标、当前卡点，压在 2 到 3 句内。
+1. 判断：账号可见线索（有才说）、四个坐标、当前卡点，压在 2 到 3 句内。
 2. 红黄绿灯：只给一个结论（绿灯发 / 黄灯慢半拍或轻测 / 红灯停手）。红灯时不给挽回或开场话术。
 3. 真人短句：仅在绿灯或可控黄灯下给 2 到 3 条不同风格的可直接复制短句，每条 10 到 25 字，口语自然，禁止油腻土味、查户口、自我炫耀和长篇小作文。
 4. 分支应对：用三行写清对方热情回、平淡回、已读不回时各自怎么接。

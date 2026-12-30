@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <sub>教 AI 帮你把人约出来，而不是替你写舔狗小作文。覆盖国内外主流平台的 1+10 约炮与撩妹 Agent Skills。</sub>
+  <sub>约炮 skill：想约就直说。帮你看双方是不是一路人、怎么约、什么时候收手。</sub>
 </p>
 
 <p align="center">
@@ -33,6 +33,8 @@
 Ask a plain AI to reply to a match and you usually get one of four things: a three-line paragraph, "haha that's so cool!", a compliment that gives them nothing to answer, or advice to follow up after they've gone quiet.
 
 `hookup-skill` is one router plus ten smaller skills. Paste a screenshot or the text of a chat and it tells you where things stand and gives you two or three short lines to send.
+
+**Here for a hookup?** Say so in your prompt. When the match asks what you're looking for, say it plainly: `I'm looking for a hookup, not a relationship. What about you?` If you both want that and they're asking when to meet, suggest a time and public place. You don't need to move to another app or keep flirting first.
 
 - **Tinder, Hinge, Bumble, done properly.** Hinge comments land on the specific prompt or photo. Bumble follows the current rules: since August 2026 either person can send the opening message, and the window is 72 hours. Tinder openers stay short and tied to a photo.
 - **Chinese platforms too.** Xiaohongshu, Douyin, Soul, Tantan, Momo and WeChat each have their own rules.
@@ -217,6 +219,10 @@ hookup-skill/
 
 `evals/scenarios.md` has 18 scenarios covering routing, screening, texting, stopping, first dates and tracking several people. Rerun them after changing any rules.
 
+[Meeting-risk evals](evals/meeting-risk.md) add 30 original multi-turn comparisons (60 branches) for false alarms, missed warnings and warning timing. These are fictional test cases, not reported incidents.
+
+Six more [source-informed comparisons](evals/meeting-risk-sourced.md) link to a [GitHub source index](evals/safety-sources.md) that distinguishes scam analyses, staged examples and synthetic research dialogues.
+
 ---
 
 ## Credits
@@ -234,6 +240,8 @@ The structure and some of the judgement calls draw on these open-source projects
 - [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer) (asking questions first so profile copy comes from real details)
 - [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating) (it notes that US and European data may not carry over elsewhere, which led to the four-context calibration)
 - `tong-jincheng-skill` (giving the other person an easy out, why showing off backfires, not testing people by going cold)
+
+Safety design references on GitHub: [HowToAvoidScams](https://github.com/QERSSD/HowToAvoidScams) (scenario coverage and urgency), [Scammer.skill](https://github.com/naxiaoduo/Scammer.skill) (stage-aware advice), [automatic-romancescam-digger](https://github.com/gsuareztangil/automatic-romancescam-digger) (separating evidence types), and [love-lies](https://github.com/Offensive-AI-Lab/love-lies) (multi-turn evaluation). No third-party code, datasets or case text are bundled for this workflow.
 
 Books, used only for practical judgement: Mark Manson, *Models*; Aziz Ansari and Eric Klinenberg, *Modern Romance*; Amir Levine and Rachel Heller, *Attached*; Emily Nagoski, *Come As You Are*; Dossie Easton and Janet Hardy, *The Ethical Slut*; Tucker Max and Geoffrey Miller, *Mate*; Robert Glover, *No More Mr. Nice Guy*; Robert Greene, *The Art of Seduction*.
 
@@ -254,6 +262,8 @@ MIT
 # 中文
 
 ## 30 秒看懂它能干嘛
+
+**只约不谈，直接说。** 贴聊天截图，告诉 `/hookup`「我只想约，不找对象」。对方问你找什么，就照实说。对方说「可以先见见，但别想太多」，那就只约一杯，不替对方答应别的。只回「哈哈」不算接了邀约；主动给了时间，就接着定地点。
 
 普通 AI 帮你回消息，最容易翻车的是四件事：动辄写三行小作文、满嘴“哈哈真巧”、分不清对方是礼貌敷衍还是有窗口、明明对方已读不回还教你继续追问。
 
@@ -364,7 +374,7 @@ npx skills add Super-Stud/hookup-skill
 | `hookup` | 总调度台。先看输入是什么，决定单用、串行还是并行调用子 skill，管规则冲突优先级和读取预算；本机有说话习惯档案 `~/.hookup-skill/voice-profile.md` 时，写短句的子 skill 都按它来 |
 | `hookup-profile` | 展示面体检与被动吸引。6–9 张照片批量排序与裁切建议、线上抓人且线下不穿帮的修图线、简介钩子；改简介前最多反问 3 个问题挖真实素材，完整体检给改前 / 改后 1–10 分和今天最优先改的 3 件事 |
 | `hookup-screen` | 选人初筛。多张主页截图按真人把握、窗口和风格排序；可选本机只读浏览器初筛，发消息由人拍板 |
-| `hookup-safety` | 防骗与筛号。识别变现号、主播号、简介留微信号、机器人和杀猪盘，补齐线下见面安全清单与红线 |
+| `hookup-safety` | 防骗、付款和线下安全。分开看主页、聊天和现场证据；判断要不要停消费、转账或赴约，不给人贴身份标签 |
 | `hookup-move` | 转私域。从抖音、小红书、Soul、Tinder 评论或私信自然转到微信，标明哪些情况不该要微信 |
 | `hookup-chat` | 线上聊天核心。四坐标路由，含顺杆接梗、观察式冷读、轻推拉、微承诺阶梯、5–8 秒短语音时机与 27+ 组中式正反话术；用户提到国家或城市时，按需读四个语境圈的轻量校准 |
 | `hookup-moments` | 朋友圈与动态。怎么评对方动态不显殷勤、自己发什么能引对方来找你、控制互动频率 |
@@ -442,6 +452,10 @@ hookup-skill/
 
 `evals/scenarios.md` 包含 18 个评测场景，覆盖总调度路由、筛号、四坐标聊天、止损急救、线下转场和多目标进度表。修改规则后可逐条重跑检查。
 
+[约见防骗评测](evals/meeting-risk.md)另有 30 组原创多轮对照（60 条分支），同时检查误报、漏报和提醒是否及时。素材为虚构测试，不是报案数据。
+
+另外有 [6 组带出处的原创对照](evals/meeting-risk-sourced.md)，从 [GitHub 来源索引](evals/safety-sources.md)可逐条回查套路分析、阶段示例和合成研究材料。
+
 ---
 
 ## 致谢与参考
@@ -459,6 +473,8 @@ hookup-skill/
 - [hinge-profile-optimizer](https://github.com/b1rdmania/hinge-profile-optimizer)（改主页前先反问、挖用户自己的真实素材）
 - [evidence-based-dating](https://github.com/lucasbaret/evidence-based-dating)（它指出欧美数据换地区不一定通用，四个语境圈的校准由此补上）
 - `tong-jincheng-skill`（给台阶、自我炫耀容易变成反向信号、不靠冷落考验人性）
+
+防骗模块参考的 GitHub 项目：[HowToAvoidScams](https://github.com/QERSSD/HowToAvoidScams)（场景和应急分流）、[Scammer.skill](https://github.com/naxiaoduo/Scammer.skill)（按阶段给动作）、[automatic-romancescam-digger](https://github.com/gsuareztangil/automatic-romancescam-digger)（分开看证据来源）、[love-lies](https://github.com/Offensive-AI-Lab/love-lies)（多轮评测）。没有引入这些项目的代码、数据或案例原文。
 
 书籍只提炼可执行判断：Mark Manson *Models*、Aziz Ansari & Eric Klinenberg *Modern Romance*、Amir Levine & Rachel Heller *Attached*、Emily Nagoski *Come As You Are*、Dossie Easton & Janet Hardy *The Ethical Slut*、Tucker Max & Geoffrey Miller *Mate*、Robert Glover *No More Mr. Nice Guy*、Robert Greene *The Art of Seduction*。
 

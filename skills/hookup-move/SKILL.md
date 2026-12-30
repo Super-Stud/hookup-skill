@@ -1,6 +1,7 @@
 ---
 name: hookup-move
-description: Transition conversations naturally from Xiaohongshu, Douyin, Soul, or dating apps to WeChat, and judge when NOT to ask for WeChat yet. For Tinder, Hinge, Bumble in English: moving to a phone number, iMessage, WhatsApp, or Instagram.
+description: >-
+  Transition conversations naturally from Xiaohongshu, Douyin, Soul, or dating apps to WeChat, and judge when NOT to ask for WeChat yet. For Tinder, Hinge, Bumble in English: moving to a phone number, iMessage, WhatsApp, or Instagram.
 license: MIT
 metadata:
   role: leaf
@@ -16,14 +17,14 @@ metadata:
 必须同时满足三条，才给转微信话术：
 1. 至少完成了 3 到 6 轮有效来回，对方有具体内容，不只回「哈哈」「嗯嗯」。
 2. 对方已经表现出主动性（反问你、接你的梗、分享自己的日常）。
-3. 账号已排除引流或变现嫌疑（对方主动秒丢微信号反而是高危信号）。
+3. 当下没有把换平台与付款、陌生验证或其他高风险要求绑定；刚认识就给微信，先留在站内聊，不凭这点定性。
 
 ## 什么时候坚决不转
 
 - 刚评论 1 条、刚匹配不到 3 句。
 - 小红书未互关私信还没收到对方第一条回复（小红书未互关有条数限制，连发直接被折叠）。
 - 对方回复敷衍、间隔很长、明显在客套。
-- 抖音或小红书主页自己挂着微信号（那是引流入口，不是私域窗口）。
+- 抖音或小红书主页挂的是公开商务联系方式，不当私人邀约用；仅留微信则不默认是商务，也不据此直接加人。
 
 ## 分平台动作
 
@@ -46,7 +47,7 @@ metadata:
 - 理由挂在约见面的具体事情上，比如定哪天喝一杯、发店的位置。不要说「let's move to WhatsApp/Telegram」，刚认识就提这两个软件很像诈骗开场。
 - 可直接发：`easier to sort out a time over text. what's your number?` / `want to swap igs? easier to send you the place`
 - 对方说先在 App 里聊，回 `all good, here's fine`，继续聊，不追问。
-- 对方一匹配就主动要求跳到 WhatsApp、Telegram 或 Snapchat，先按 `hookup-safety` 的海外红灯核对。
+- 对方一匹配就要求换平台，先留在原 App。若同时要求站外验证、充值或转账，交回 `/hookup` 做防骗判断。
 
 ## 说话习惯
 
